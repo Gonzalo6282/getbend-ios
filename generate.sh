@@ -12,7 +12,7 @@ DIR="tools/xcodegen-$VERSION"
 BIN="$DIR/xcodegen/bin/xcodegen"
 
 if [ ! -x "$BIN" ]; then
-  echo "Downloading XcodeGen $VERSION…"
+  echo "Downloading XcodeGen ${VERSION}..."
   mkdir -p "$DIR"
   ZIP="$DIR/xcodegen.zip"
   curl -fsSL -o "$ZIP" "https://github.com/yonaskolb/XcodeGen/releases/download/$VERSION/xcodegen.zip"
