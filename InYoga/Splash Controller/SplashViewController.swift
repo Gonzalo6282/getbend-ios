@@ -1,7 +1,6 @@
 
 
 import UIKit
-import Purchases
 
 class SplashViewController: UIViewController {
     

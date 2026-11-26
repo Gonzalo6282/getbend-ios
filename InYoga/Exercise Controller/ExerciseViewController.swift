@@ -3,7 +3,6 @@
 import UIKit
 import AVKit
 import AVFoundation
-import SRCountdownTimer
 
 class ExerciseViewController: UIViewController {
     

@@ -1,7 +1,6 @@
 
 
 import UIKit
-import Purchases
 import MessageUI
 import StoreKit
 import UserNotifications
@@ -37,12 +36,8 @@ class SettingsViewController: UIViewController {
     
     @IBAction func closeButtonAction(_ sender: Any) {
         hapticFeedback()
-        Purchases.shared.purchaserInfo { (purchaserInfo, error) in
-            if let e = error {
-                print(e.localizedDescription)
-            }
-            
-            if purchaserInfo?.entitlements["fullappaccess"]?.isActive == true {
+        Premium.check { isPremium in
+            if isPremium {
                 self.performSegue(withIdentifier: "go_to_app", sender: self)
             } else {
                 self.performSegue(withIdentifier: "user_not_subscribed", sender: self)

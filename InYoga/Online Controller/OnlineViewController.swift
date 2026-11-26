@@ -8,7 +8,6 @@
 import UIKit
 import WebKit
 import MediaPlayer
-import Purchases
 
 struct Response: Codable {
   let streamID: String
@@ -44,12 +43,8 @@ class OnlineViewController: UIViewController, WKNavigationDelegate, UIScrollView
     override func viewDidAppear(_ animated: Bool) {
         fetchContent()
         
-        Purchases.shared.purchaserInfo { (purchaserInfo, error) in
-            if let e = error {
-                print(e.localizedDescription)
-            }
-            
-            if purchaserInfo?.entitlements["fullappaccess"]?.isActive == true {
+        Premium.check { isPremium in
+            if isPremium {
                 self.premiumView.isHidden = true
             } else {
                 self.premiumView.isHidden = false
@@ -57,53 +52,55 @@ class OnlineViewController: UIViewController, WKNavigationDelegate, UIScrollView
         }
     }
     
-    func fetchContent() {
-        if let url = URL(string: Constants.jsonStreamURL) {
-           URLSession.shared.dataTask(with: url) { data, response, error in
-              if let data = data {
-                  do {
-                     let response = try JSONDecoder().decode(Response.self, from: data)
+    // LIVE CLASSES ARE OFF (GetBend 1.1): the Online tab is hidden in
+    // MainTabBarController. To switch them back on, remove the line there that
+    // hides the tab and uncomment the original code below (YouTube Live stream
+    // and chat; the stream ID comes from stream.json on the server).
+    func fetchContent() {}
+
+//     func fetchContent() {
+//         if let url = URL(string: Constants.jsonStreamURL) {
+//            URLSession.shared.dataTask(with: url) { data, response, error in
+//               if let data = data {
+//                   do {
+//                      let response = try JSONDecoder().decode(Response.self, from: data)
                       
-                      if response.streamID == "EMPTY" {
-                          DispatchQueue.main.async {
-                              Purchases.shared.purchaserInfo { (purchaserInfo, error) in
-                                  if let e = error {
-                                      print(e.localizedDescription)
-                                  }
-                                  
-                                  if purchaserInfo?.entitlements["fullappaccess"]?.isActive == true {
-                                      self.messageView.isHidden = false
-                                  } else {
-                                      self.messageView.isHidden = true
-                                  }
-                              }
-                          }
-                      } else {
-                          DispatchQueue.main.async {
-                              self.messageView.isHidden = true
+//                       if response.streamID == "EMPTY" {
+//                           DispatchQueue.main.async {
+//                               Premium.check { isPremium in
+//                                   if isPremium {
+//                                       self.messageView.isHidden = false
+//                                   } else {
+//                                       self.messageView.isHidden = true
+//                                   }
+//                               }
+//                           }
+//                       } else {
+//                           DispatchQueue.main.async {
+//                               self.messageView.isHidden = true
                               
-                              //CHAT
-                              let url = URL(string: "https://youtube.com/live_chat?is_popout=1&v=\(response.streamID)")
-                              let request = URLRequest(url: url!)
-                              self.chatView.load(request)
+//                               //CHAT
+//                               let url = URL(string: "https://youtube.com/live_chat?is_popout=1&v=\(response.streamID)")
+//                               let request = URLRequest(url: url!)
+//                               self.chatView.load(request)
                               
-                              //STREAM
-                              let streamUrl = URL(string: "https://www.youtube.com/embed/\(response.streamID)?feature=player_detailpage&playsinline=1")
-                              let streamRequest = URLRequest(url: streamUrl!)
-                              self.streamView.load(streamRequest)
+//                               //STREAM
+//                               let streamUrl = URL(string: "https://www.youtube.com/embed/\(response.streamID)?feature=player_detailpage&playsinline=1")
+//                               let streamRequest = URLRequest(url: streamUrl!)
+//                               self.streamView.load(streamRequest)
                               
-                              self.streamView.configuration.allowsInlineMediaPlayback = true
-                              self.streamView.configuration.mediaTypesRequiringUserActionForPlayback = .video
-                          }
-                      }
+//                               self.streamView.configuration.allowsInlineMediaPlayback = true
+//                               self.streamView.configuration.mediaTypesRequiringUserActionForPlayback = .video
+//                           }
+//                       }
  
-                  } catch let error {
-                     print(error)
-                  }
-               }
-           }.resume()
-        }
-    }
+//                   } catch let error {
+//                      print(error)
+//                   }
+//                }
+//            }.resume()
+//         }
+//     }
     
     func scrollViewWillBeginZooming(_ scrollView: UIScrollView, with view: UIView?) {
         scrollView.pinchGestureRecognizer?.isEnabled = true

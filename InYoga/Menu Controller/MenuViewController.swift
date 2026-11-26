@@ -6,12 +6,9 @@
 //
 
 import UIKit
-import CleanyModal
-import Purchases
 import UserNotifications
-import GoogleMobileAds
 
-class MenuViewController: UIViewController, UNUserNotificationCenterDelegate, GADFullScreenContentDelegate {
+class MenuViewController: UIViewController {
     
     @IBOutlet weak var nameLabel: UILabel!
     @IBOutlet weak var adviceBackgroundImageView: UIImageView!
@@ -24,8 +21,6 @@ class MenuViewController: UIViewController, UNUserNotificationCenterDelegate, GA
     
     @IBOutlet weak var collectionView: UICollectionView!
     @IBOutlet weak var tableView: UITableView!
-    
-    private var interstitial: GADInterstitialAd?
     
     var imageArray = ["advice-red-background-image", "advice-background-image", "advice-purple-background-image"]
     
@@ -45,23 +40,16 @@ class MenuViewController: UIViewController, UNUserNotificationCenterDelegate, GA
         
         notifications()
         userInterfaceConfiguration()
-        adMobConfiguration()
     }
     
     override func viewDidAppear(_ animated: Bool) {
-        Purchases.shared.purchaserInfo { (purchaserInfo, error) in
-            if let e = error {
-                print(e.localizedDescription)
-            }
-            
-            if purchaserInfo?.entitlements["fullappaccess"]?.isActive == true {
+        Premium.check { isPremium in
+            if isPremium {
                 self.premiumView.isHidden = true
                 self.largePremiumButton.isHidden = true
                 self.giftOfferImage.isHidden = true
                 self.offerLabel.isHidden = true
                 self.openButton.isHidden = true
-            } else {
-                self.loadAds()
             }
         }
     }
@@ -123,7 +111,6 @@ class MenuViewController: UIViewController, UNUserNotificationCenterDelegate, GA
         
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 43200, repeats: false)
         let request = UNNotificationRequest(identifier: "SimplifiedIOSNotification", content: content, trigger: trigger)
-        UNUserNotificationCenter.current().delegate = self
         UNUserNotificationCenter.current().add(request, withCompletionHandler: nil)
     }
     
@@ -139,38 +126,6 @@ class MenuViewController: UIViewController, UNUserNotificationCenterDelegate, GA
         
         overrideUserInterfaceStyle = .light
     }
-    
-    //MARK: GOOGLE ADMOB CONFIGURATION
-    func adMobConfiguration() {
-        let request = GADRequest()
-        GADInterstitialAd.load(withAdUnitID: adMobInterstitial,
-                               request: request,
-                               completionHandler: { [self] ad, error in
-            if let error = error {
-                print("Failed to load interstitial ad with error: \(error.localizedDescription)")
-                return
-            }
-            interstitial = ad
-        }
-        )
-    }
-    
-    func loadAds() {
-        if interstitial != nil {
-            interstitial!.present(fromRootViewController: self)
-        } else {
-            print("Ad wasn't ready")
-        }
-    }
-    
-    func ad(_ ad: GADFullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) {
-        print("Ad did fail to present full screen content.")
-    }
-    
-    func adDidDismissFullScreenContent(_ ad: GADFullScreenPresentingAd) {
-        print("Ad did dismiss full screen content.")
-    }
-    
 }
 
 extension MenuViewController: UITableViewDelegate, UITableViewDataSource {
@@ -203,12 +158,8 @@ extension MenuViewController: UITableViewDelegate, UITableViewDataSource {
         Constants.backgroundImagePass = (currentCell.jsonModel?.backgroundImage!)!
         Constants.exerciseTimePass = (currentCell.jsonModel?.duration!)!
         
-        Purchases.shared.purchaserInfo { (purchaserInfo, error) in
-            if let e = error {
-                print(e.localizedDescription)
-            }
-            
-            if purchaserInfo?.entitlements["fullappaccess"]?.isActive == true {
+        Premium.check { isPremium in
+            if isPremium {
                 self.performSegue(withIdentifier: "go_to_description", sender: self)
             } else {
                 if indexPath.row > 0 {
@@ -265,12 +216,8 @@ extension MenuViewController : UICollectionViewDataSource {
         Constants.descriptionPass = cell.collectionContent.description
         Constants.backgroundImagePass = cell.collectionContent.descriptionImage
         
-        Purchases.shared.purchaserInfo { (purchaserInfo, error) in
-            if let e = error {
-                print(e.localizedDescription)
-            }
-            
-            if purchaserInfo?.entitlements["fullappaccess"]?.isActive == true {
+        Premium.check { isPremium in
+            if isPremium {
                 self.performSegue(withIdentifier: "go_to_description", sender: self)
             } else {
                 if indexPath!.row > 0 {

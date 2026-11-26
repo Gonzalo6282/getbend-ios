@@ -2,11 +2,10 @@
 
 import UIKit
 import Lottie
-import Purchases
 
 class FinishViewController: UIViewController {
     
-    @IBOutlet weak var animationView: AnimationView!
+    @IBOutlet weak var animationView: LottieAnimationView!
     @IBOutlet weak var checkOne: UIImageView!
     @IBOutlet weak var checkTwo: UIImageView!
     @IBOutlet weak var checkThree: UIImageView!
@@ -51,12 +50,8 @@ class FinishViewController: UIViewController {
                 save.set(0, forKey: "index")
                 save.set(true, forKey: "index-saved")
                 
-                Purchases.shared.purchaserInfo { (purchaserInfo, error) in
-                    if let e = error {
-                        print(e.localizedDescription)
-                    }
-                    
-                    if purchaserInfo?.entitlements["fullappaccess"]?.isActive == true {
+                Premium.check { isPremium in
+                    if isPremium {
                         self.performSegue(withIdentifier: "go_to_app", sender: self)
                     } else {
                         //self.performSegue(withIdentifier: "user_not_subscribed", sender: self)
@@ -68,7 +63,7 @@ class FinishViewController: UIViewController {
     }
     
     func userInterfaceConfiguration(){
-        let loadingAnimation = AnimationView(name: "progress-three")
+        let loadingAnimation = LottieAnimationView(name: "progress-three")
         animationView.contentMode = .scaleAspectFit
         self.animationView.addSubview(loadingAnimation)
         loadingAnimation.frame = self.animationView.bounds

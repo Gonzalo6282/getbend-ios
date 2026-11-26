@@ -1,6 +1,5 @@
 
 
-import CleanyModal
 
 class MyAlertViewController: CleanyAlertViewController {
     

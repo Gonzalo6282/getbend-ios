@@ -1,7 +1,7 @@
 
 
 import UIKit
-import Purchases
+import SlicePurchases
 
 class DraftSubscriptionViewController: UIViewController {
     
@@ -22,7 +22,8 @@ class DraftSubscriptionViewController: UIViewController {
     var imagesArray = ["gift-image", "premium-image", "premium-two-image", "premium-three-image"]
     
     var secondsRemaining = 3
-    var packagesAvailableForPurchase = [Purchases.Package]()
+    private var plans: [PurchaseManager.Plan] = []
+    private var isBuying = false
     
     var subscriptionIndex = Int()
     var isMonthlySelected = false
@@ -41,45 +42,38 @@ class DraftSubscriptionViewController: UIViewController {
     }
     
     func fetchProducts() {
-        let locale = Locale.current
-        let currencySymbol = locale.currencySymbol!
-        
-        Purchases.shared.offerings { (offerings, error) in
-            if let offerings = offerings {
-                let offer = offerings.current
-                let packages = offer?.availablePackages
-                
-                guard packages != nil else {
-                    return
-                }
-                
-                let packageMonthly = packages![0]
-                let packageAnnual = packages![1]
-                                
-                self.packagesAvailableForPurchase.append(packageMonthly)
-                self.packagesAvailableForPurchase.append(packageAnnual)
-                                
-                let productMonthly = packageMonthly.product
-                let productAnnual = packageAnnual.product
-                                
-                let priceMonthly = productMonthly.price
-                let priceAnnual = productAnnual.price
-                
-                self.monthlyPriceLabel.text = "\(priceMonthly)\(currencySymbol)"
-                self.annuallyPriceLabel.text = "\(priceAnnual)\(currencySymbol)"
-                
-                //self.goPremiumButton.isHidden = false
-         
-                self.goPremiumButton.addTarget(self, action: #selector(self.goPremiumButtonTapped), for: .touchUpInside)
-                self.restorePurchasesButton.addTarget(self, action: #selector(self.restorePurchasesButtonTapped), for: .touchUpInside)
-            }
+        goPremiumButton.addTarget(self, action: #selector(goPremiumButtonTapped), for: .touchUpInside)
+        restorePurchasesButton.addTarget(self, action: #selector(restorePurchasesButtonTapped), for: .touchUpInside)
+        Task { @MainActor in
+            let manager = PurchaseManager.shared
+            if manager.plans.isEmpty { await manager.loadPlans() }
+            plans = manager.plans
+            if let monthly = plan(for: 0) { monthlyPriceLabel.text = monthly.price }
+            if let annual = plan(for: 1) { annuallyPriceLabel.text = annual.price }
+            updateButtonTitle()
         }
     }
-    
+
+    /// 0 = monthly card, 1 = annual card (the paywall's two cards).
+    private func plan(for index: Int) -> PurchaseManager.Plan? {
+        let period: PurchaseManager.Plan.Period = index == 0 ? .month : .year
+        return plans.first { $0.period == period } ?? (plans.indices.contains(index) ? plans[index] : nil)
+    }
+
+    /// "Start 3-day free trial" when the selected plan has a trial, otherwise "Subscribe".
+    private func updateButtonTitle() {
+        if let days = plan(for: subscriptionIndex)?.trialDays, days > 0 {
+            goPremiumButton.setTitle("Start \(days)-day free trial", for: .normal)
+        } else {
+            goPremiumButton.setTitle("Subscribe", for: .normal)
+        }
+    }
+
     @IBAction func monthlySubscriptionSelected(_ sender: Any) {
         hapticFeedback()
         
         subscriptionIndex = 0
+        updateButtonTitle()
         isAnnuallySelected = false
         isMonthlySelected = true
         
@@ -107,6 +101,7 @@ class DraftSubscriptionViewController: UIViewController {
         hapticFeedback()
         
         subscriptionIndex = 1
+        updateButtonTitle()
         
         annuallyView.clipsToBounds = true
         annuallyView.layer.borderWidth = 3
@@ -196,53 +191,44 @@ class DraftSubscriptionViewController: UIViewController {
             }
         }
         
-        goPremiumButton.setTitle("Subscribe", for: .normal)
+        updateButtonTitle()
         
         overrideUserInterfaceStyle = .light
     }
     
-    @objc func goPremiumButtonTapped(sender:UIButton) {
-        Purchases.shared.offerings { (offerings, error) in
-            if let offerings = offerings {
-                let offer = offerings.current
-                let packages = offer?.availablePackages
-                
-                guard packages != nil else {
-                    return
-                }
-                
-                let package = packages![self.subscriptionIndex]
-                
-                self.packagesAvailableForPurchase.append(package)
-            }
-        }
-        
-        let package = self.packagesAvailableForPurchase[subscriptionIndex]
-        
-        Purchases.shared.purchasePackage(package) { (transaction, purchaserInfo, error, userCancelled) in
-            if purchaserInfo?.entitlements["fullappaccess"]?.isActive == true {
-                self.dismiss(animated: true, completion: nil)
-            }
-        }
-        
+    @objc func goPremiumButtonTapped(sender: UIButton) {
         hapticFeedback()
+        guard !isBuying, let plan = plan(for: subscriptionIndex) else { return }
+        isBuying = true
+        Task { @MainActor in
+            let outcome = await PurchaseManager.shared.purchase(plan)
+            isBuying = false
+            switch outcome {
+            case .purchased:
+                dismiss(animated: true, completion: nil)
+            case .failed(let message):
+                showMessage(title: "Purchase failed", message: message)
+            case .cancelled, .pending:
+                break
+            }
+        }
     }
-    
-    @objc func restorePurchasesButtonTapped(sender:UIBarButtonItem) {
-        Purchases.shared.restoreTransactions { (purchaserInfo, error) in
-            if let e = error {
-                print("RESTORE ERROR: - \(e.localizedDescription)")
-            }
-            
-            let package = self.packagesAvailableForPurchase[sender.tag]
-            
-            Purchases.shared.purchasePackage(package) { (transaction, purchaserInfo, error, userCancelled) in
-                if purchaserInfo?.entitlements["fullappaccess"]?.isActive == true {
-                    self.dismiss(animated: true, completion: nil)
-                }
-            }
-            
-        }
+
+    /// Restores earlier purchases only (1.0 bought the monthly plan again here).
+    @objc func restorePurchasesButtonTapped(sender: UIButton) {
         hapticFeedback()
+        Task { @MainActor in
+            if await PurchaseManager.shared.restore() {
+                dismiss(animated: true, completion: nil)
+            } else {
+                showMessage(title: "Restore purchases", message: "No active subscription was found for this Apple ID.")
+            }
+        }
+    }
+
+    private func showMessage(title: String, message: String) {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alert, animated: true)
     }
 }

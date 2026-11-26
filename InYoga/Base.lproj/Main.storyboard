@@ -756,7 +756,7 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="j9k-ZF-o1G">
                                 <rect key="frame" x="0.0" y="482" width="390" height="296"/>
                                 <subviews>
-                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="QMu-CZ-8uO" customClass="SRCountdownTimer" customModule="SRCountdownTimer">
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="QMu-CZ-8uO" customClass="SRCountdownTimer" customModule="InYoga" customModuleProvider="target">
                                         <rect key="frame" x="110" y="63" width="170" height="170"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
@@ -895,7 +895,7 @@
         <!--Tab Bar Controller-->
         <scene sceneID="W36-9R-Tfn">
             <objects>
-                <tabBarController automaticallyAdjustsScrollViewInsets="NO" id="wtU-kf-oeW" sceneMemberID="viewController">
+                <tabBarController automaticallyAdjustsScrollViewInsets="NO" id="wtU-kf-oeW" customClass="MainTabBarController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <toolbarItems/>
                     <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" itemPositioning="centered" id="bmx-CA-chK">
                         <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
@@ -1520,7 +1520,7 @@
                                     <constraint firstItem="S3V-9I-sk7" firstAttribute="centerX" secondItem="DnZ-Tf-tOS" secondAttribute="centerX" id="ue5-61-4dC"/>
                                 </constraints>
                             </view>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Qyj-Rl-Skf" customClass="AnimationView" customModule="Lottie">
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Qyj-Rl-Skf" customClass="LottieAnimationView" customModule="Lottie">
                                 <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </view>
@@ -2825,7 +2825,7 @@
                                 <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Nob-cV-VZK" customClass="AnimationView" customModule="Lottie">
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Nob-cV-VZK" customClass="LottieAnimationView" customModule="Lottie">
                                 <rect key="frame" x="75" y="302" width="240" height="240"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>

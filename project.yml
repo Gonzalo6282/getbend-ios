@@ -1,0 +1,121 @@
+# GetBend Xcode project, generated with XcodeGen:
+#   brew install xcodegen && xcodegen generate
+# Then open InYoga.xcodeproj. Edit this file, not the generated project.
+name: InYoga
+options:
+  bundleIdPrefix: com.getbend
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+packages:
+  SliceLibrary:
+    url: https://github.com/Gonzalo6282/SliceLibrary
+    minorVersion: 0.7.1
+  Firebase:
+    # Same range as SliceLibrary (12.19.x), so one Firebase version resolves.
+    url: https://github.com/firebase/firebase-ios-sdk
+    minorVersion: 12.19.2
+  RevenueCat:
+    # Same range as SliceLibrary.
+    url: https://github.com/RevenueCat/purchases-ios-spm.git
+    from: 5.96.0
+  Lottie:
+    url: https://github.com/airbnb/lottie-spm
+    minorVersion: 4.5.2
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: RWU3CTWA22
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.1"
+    CURRENT_PROJECT_VERSION: "2"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+targets:
+  InYoga:
+    type: application
+    platform: iOS
+    sources:
+      - path: InYoga
+        excludes:
+          - "**/._*"
+          - "**/.DS_Store"
+          - "**/README.md"
+          - "**/LICENSE"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.getbend.stretch
+        PRODUCT_NAME: InYoga
+        PRODUCT_MODULE_NAME: InYoga
+        INFOPLIST_FILE: InYoga/Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: GetBend
+        INFOPLIST_KEY_UILaunchStoryboardName: LaunchScreen
+        INFOPLIST_KEY_UIMainStoryboardFile: Main
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        CODE_SIGN_ENTITLEMENTS: InYoga/InYoga.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+    dependencies:
+      - package: SliceLibrary
+        product: SliceUI
+      - package: SliceLibrary
+        product: SliceRating
+      - package: SliceLibrary
+        product: SlicePurchases
+      - package: SliceLibrary
+        product: SliceAnalytics
+      - package: RevenueCat
+        product: RevenueCat
+      - package: Firebase
+        product: FirebaseMessaging
+      - package: Lottie
+        product: Lottie
+    postBuildScripts:
+      - name: Upload Crashlytics symbols
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - ${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}
+          - ${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRODUCT_NAME}
+          - ${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist
+          - $(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)
+        script: |
+          # Only for archives: simulator and CI builds skip it.
+          if [ "$ACTION" = "install" ] && [ -f "${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run" ]; then
+            "${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run"
+          fi
+
+  InYogaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: InYogaTests
+    dependencies:
+      - target: InYoga
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.getbend.stretch.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/InYoga.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/InYoga
+        BUNDLE_LOADER: $(TEST_HOST)
+
+schemes:
+  InYoga:
+    build:
+      targets:
+        InYoga: all
+        InYogaTests: [test]
+    test:
+      targets:
+        - InYogaTests
+      gatherCoverageData: true

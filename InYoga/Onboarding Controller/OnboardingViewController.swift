@@ -1,7 +1,6 @@
 
 
 import UIKit
-import Purchases
 
 class OnboardingViewController: UIViewController, UIGestureRecognizerDelegate {
     

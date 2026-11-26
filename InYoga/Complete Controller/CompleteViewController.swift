@@ -2,15 +2,11 @@
 import UIKit
 import Lottie
 import CoreData
-import GoogleMobileAds
-import Purchases
 
-class CompleteViewController: UIViewController, GADFullScreenContentDelegate {
+class CompleteViewController: UIViewController {
     
-    @IBOutlet weak var animationView: AnimationView!
+    @IBOutlet weak var animationView: LottieAnimationView!
     @IBOutlet weak var closeButton: UIButton!
-    
-    private var interstitial: GADInterstitialAd?
     
     var managedObjextContext: NSManagedObjectContext!
     var emojisArray = ["✊", "👍", "💪", "😎", "🔥", "🏋️", "🏆", "👏", "🌺", "🌸", "🌼", "🏵", "🧘‍♀️", "🧘", "🧘‍♂️", "🎉"]
@@ -20,22 +16,7 @@ class CompleteViewController: UIViewController, GADFullScreenContentDelegate {
         
         managedObjextContext = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
 
-        adMobConfiguration()
         userInterfaceConfiguration()
-    }
-    
-    override func viewWillDisappear(_ animated: Bool) {
-        Purchases.shared.purchaserInfo { (purchaserInfo, error) in
-            if let e = error {
-                print(e.localizedDescription)
-            }
-            
-            if purchaserInfo?.entitlements["fullappaccess"]?.isActive == true {
-                print("USER IS SUBSCRIBED")
-            } else {
-                self.loadAds()
-            }
-        }
     }
     
     @IBAction func backToMenu(_ sender: Any) {
@@ -73,7 +54,7 @@ class CompleteViewController: UIViewController, GADFullScreenContentDelegate {
         closeButton.layer.cornerRadius = closeButton.frame.height/2
         closeButton.layer.masksToBounds = true
         
-        let loadingAnimation = AnimationView(name: "confetti-two")
+        let loadingAnimation = LottieAnimationView(name: "confetti-two")
         animationView.contentMode = .scaleAspectFit
         self.animationView.addSubview(loadingAnimation)
         loadingAnimation.frame = self.animationView.bounds
@@ -81,36 +62,4 @@ class CompleteViewController: UIViewController, GADFullScreenContentDelegate {
         loadingAnimation.loopMode = .loop
         loadingAnimation.play()
     }
-    
-    //MARK: GOOGLE ADMOB CONFIGURATION
-    func adMobConfiguration() {
-        let request = GADRequest()
-        GADInterstitialAd.load(withAdUnitID: adMobInterstitial,
-                               request: request,
-                               completionHandler: { [self] ad, error in
-            if let error = error {
-                print("Failed to load interstitial ad with error: \(error.localizedDescription)")
-                return
-            }
-            interstitial = ad
-        }
-        )
-    }
-    
-    func loadAds() {
-        if interstitial != nil {
-            interstitial!.present(fromRootViewController: self)
-        } else {
-            print("Ad wasn't ready")
-        }
-    }
-    
-    func ad(_ ad: GADFullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) {
-        print("Ad did fail to present full screen content.")
-    }
-    
-    func adDidDismissFullScreenContent(_ ad: GADFullScreenPresentingAd) {
-        print("Ad did dismiss full screen content.")
-    }
-
 }

@@ -10,7 +10,6 @@ var appUrl = "https://apps.apple.com/us/app/stretch-bend-flexible-getbend/id6741
 var privacyPolicyUrl = "https://www.getbend.co.uk/privacy-policy/"
 var termsOfUseUrl = "https://www.getbend.co.uk/terms-of-use/"
 
-var adMobInterstitial = "ca-app-pub-5043895153072425~5450133228"
 var revenueCatApiKey = "appl_xpXNTRrNsuzHVRFVDyHRdbmHKUl"
 
 var navigationBarColor = "191919"

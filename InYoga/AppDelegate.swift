@@ -1,43 +1,28 @@
 
 import UIKit
 import CoreData
-import Purchases
-import GoogleMobileAds
-import AdSupport
-import AppTrackingTransparency
-import OneSignal
-import Firebase
+import SliceAnalytics
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
-    let idfa = ASIdentifierManager.shared().advertisingIdentifier
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
-        
         UITabBar.appearance().unselectedItemTintColor = UIColor(hexString: "#c6c6c6")
-        
-        Purchases.logLevel = .debug
-        Purchases.configure(withAPIKey: revenueCatApiKey)
-        
-        OneSignal.setLogLevel(.LL_VERBOSE, visualLevel: .LL_NONE)
-        OneSignal.initWithLaunchOptions(launchOptions)
-        OneSignal.setAppId("a651d507-0797-49b6-b080-ea292c757a20")
-        OneSignal.promptForPushNotifications(userResponse: { accepted in
-          print("User accepted notifications: \(accepted)")
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0, execute: {
-                self.requestPermission()
-            })
-        })
-        
-        FirebaseApp.configure()
-        GADMobileAds.sharedInstance().start(completionHandler: nil)
-        
+
+        // Firebase (Analytics + Crashlytics, behind consent) starts first; push and purchases use it.
+        AppAnalytics.shared.configure(AnalyticsConfig(consentKey: "analyticsEnabled", consentPolicy: .askInEuropeOnly))
+        Premium.configure()
+        PushNotifications.shared.configure(application: application)
+        PushNotifications.shared.requestPermission()
         return true
     }
-    
+
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        PushNotifications.shared.didRegister(deviceToken: deviceToken)
+    }
+
     func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
         return UIInterfaceOrientationMask(rawValue: UIInterfaceOrientationMask.portrait.rawValue)
     }
@@ -81,26 +66,4 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // If any sessions were discarded while the application was not running, this will be called shortly after application:didFinishLaunchingWithOptions.
         // Use this method to release any resources that were specific to the discarded scenes, as they will not return.
     }
-
-    func requestPermission() {
-        if #available(iOS 14, *) {
-            ATTrackingManager.requestTrackingAuthorization { status in
-                switch status {
-                case .authorized:
-                    print("Authorized")
-                    print(ASIdentifierManager.shared().advertisingIdentifier)
-                case .denied:
-                    print("Denied")
-                case .notDetermined:
-                    print("Not Determined")
-                case .restricted:
-                    print("Restricted")
-                @unknown default:
-                    print("Unknown")
-                }
-            }
-        }
-    }
-
 }
-
