@@ -12,7 +12,7 @@ The Xcode project is generated from `project.yml`. In Terminal, in this folder:
 open InYoga.xcodeproj
 ```
 
-No Homebrew needed: the first run downloads XcodeGen into `tools/` (checked
+No Homebrew needed: the first run downloads XcodeGen into `.tools/` (checked
 against its SHA-256). Close Xcode before running it, or Xcode reloads the project.
 
 Xcode downloads the Swift packages (SliceLibrary, RevenueCat, Firebase, Lottie) the first time.

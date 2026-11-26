@@ -1,6 +1,6 @@
 #!/bin/bash
 # Creates InYoga.xcodeproj from project.yml. No Homebrew needed:
-# the first run downloads XcodeGen into tools/ (checked against its SHA-256).
+# the first run downloads XcodeGen into .tools/ (checked against its SHA-256).
 #
 #   ./generate.sh          then open InYoga.xcodeproj
 set -euo pipefail
@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 
 VERSION=2.48.0
 SHA256=620c9f0dc10849f94728ab5df52d225ebab8187439dd6fee1925e59e80dff892
-DIR="tools/xcodegen-$VERSION"
+DIR=".tools/xcodegen-$VERSION"
 BIN="$DIR/xcodegen/bin/xcodegen"
 
 if [ ! -x "$BIN" ]; then
