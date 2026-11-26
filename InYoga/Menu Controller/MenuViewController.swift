@@ -68,7 +68,17 @@ class MenuViewController: UIViewController {
     
     @IBAction func openSettings(_ sender: Any) {
         hapticFeedback()
-        performSegue(withIdentifier: "go_to_settings", sender: self)
+        presentGetBendSettings(
+            onUpgrade: { [weak self] in
+                guard let self else { return }
+                self.performSegue(withIdentifier: "user_not_subscribed", sender: self)
+            },
+            onEditProfile: { [weak self] in
+                // As in 1.0's "Edit profile": run the setup questions again.
+                Constants.save.set(nil, forKey: "setup_completed")
+                self?.view.window?.rootViewController = UIStoryboard(name: "Main", bundle: nil).instantiateInitialViewController()
+            }
+        )
     }
     
     @IBAction func openOffferSubscription(_ sender: Any) {
