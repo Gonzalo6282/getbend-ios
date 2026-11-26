@@ -44,6 +44,8 @@ class MenuViewController: UIViewController {
     }
     
     override func viewDidAppear(_ animated: Bool) {
+        // Back on Home (e.g. after subscribing): bring the Watch up to date.
+        WatchSync.shared.sendProgress()
         Premium.check { isPremium in
             if isPremium {
                 self.premiumView.isHidden = true

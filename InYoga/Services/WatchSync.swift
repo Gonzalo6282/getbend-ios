@@ -19,7 +19,12 @@ final class WatchSync: NSObject {
 
     /// Updates the Watch (latest wins; delivered when it next wakes).
     func sendProgress() {
-        guard let session, session.activationState == .activated, session.isPaired, session.isWatchAppInstalled else { return }
+        guard let session, session.activationState == .activated, session.isPaired else { return }
+        makeContext { context in try? session.updateApplicationContext(context) }
+    }
+
+    /// Premium, level and the workouts list, as the Watch needs them.
+    private func makeContext(_ completion: @escaping ([String: Any]) -> Void) {
         Premium.check { isPremium in
             let level = UserDefaults.standard.string(forKey: "level")
             let workouts: [[String: Any]] = ViewModel.savedModels().compactMap { model in
@@ -28,14 +33,13 @@ final class WatchSync: NSObject {
                         "minutes": Int(model.duration ?? "") ?? 10,
                         "image": model.image ?? ""]
             }
-            let context: [String: Any] = [
+            completion([
                 "premium": isPremium,
                 "stretchSeconds": Self.stretchSeconds(level: level),
                 "level": level ?? "",
                 "workouts": workouts,
                 "updated": Date().timeIntervalSince1970,
-            ]
-            try? session.updateApplicationContext(context)
+            ])
         }
     }
 
@@ -63,6 +67,12 @@ extension WatchSync: WCSessionDelegate {
     }
 
     func sessionWatchStateDidChange(_ session: WCSession) { sendProgress() }
+
+    /// The Watch asks for the latest (when it opens, or "Check again").
+    func session(_ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {
+        guard message["request"] as? String == "context" else { return replyHandler([:]) }
+        DispatchQueue.main.async { self.makeContext(replyHandler) }
+    }
 
     /// A session finished on the Watch (queued until the phone was reachable).
     func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any] = [:]) {
