@@ -1,0 +1,12 @@
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+.DS_Store
+._*
+# CocoaPods (removed in the toolchain update)
+Pods/
+# Swift Package Manager
+.build/
+.swiftpm/
