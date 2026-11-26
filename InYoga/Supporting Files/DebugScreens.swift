@@ -32,6 +32,8 @@ enum DebugScreens {
         defaults.set(true, forKey: "onboarding_finished")
         defaults.set(true, forKey: "setup_completed")
         defaults.set("Intermediate", forKey: "level")
+        defaults.set("Emma", forKey: "name")
+        defaults.set(true, forKey: "name-saved")
         let stretches = Collection.fetchCollection().map(\.programName)
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)

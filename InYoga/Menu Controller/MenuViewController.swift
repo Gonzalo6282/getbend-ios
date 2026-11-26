@@ -39,7 +39,11 @@ class MenuViewController: UIViewController {
         refreshTable()
         tableView.centerInColumn()
         
+        #if DEBUG
+        if !DebugScreens.isScreenshotMode { notifications() }
+        #else
         notifications()
+        #endif
         userInterfaceConfiguration()
     }
     

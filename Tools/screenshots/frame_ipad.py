@@ -42,7 +42,7 @@ p.sub{margin-top:30px;font-weight:600;font-size:54px;line-height:1.25;color:#5B6
 .pad{position:absolute;left:%dpx;top:720px;width:1560px;border-radius:64px;overflow:hidden;
  box-shadow:0 0 0 14px #1D1D1D,0 0 0 18px #3a3a3a,0 50px 140px rgba(30,60,120,.30)}
 .pad img{display:block;width:100%%}
-.live{position:absolute;left:%dpx;width:1400px;top:1500px;border-radius:64px;padding:52px 56px;background:rgba(20,20,22,.94);
+.live{position:absolute;left:%dpx;width:1400px;top:1900px;border-radius:64px;padding:52px 56px;background:rgba(20,20,22,.94);
  color:#fff;box-shadow:0 40px 120px rgba(0,0,0,.45)}
 .live .row{display:flex;align-items:center;gap:30px}
 .live .ic{width:110px;height:110px;border-radius:55px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center}
@@ -54,6 +54,11 @@ p.sub{margin-top:30px;font-weight:600;font-size:54px;line-height:1.25;color:#5B6
 .live .bar i{display:block;height:100%%;width:38%%;border-radius:8px;background:#3E8CF7}
 .live .btns{display:flex;gap:28px}
 .live .b{flex:1;height:110px;border-radius:55px;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:800;font-size:46px}
+.lock{height:2080px;background:#0b1530}
+.lock .wall{position:absolute;inset:0;background:radial-gradient(80%% 60%% at 30%% 20%%,#5B8DEF 0%%,transparent 70%%),
+ radial-gradient(70%% 60%% at 80%% 80%%,#7A4DFF 0%%,transparent 70%%),linear-gradient(160deg,#1c2f6b,#0b1530)}
+.lock .date{position:absolute;top:150px;left:0;right:0;text-align:center;color:rgba(255,255,255,.9);font:600 54px -apple-system,sans-serif}
+.lock .clock{position:absolute;top:210px;left:0;right:0;text-align:center;color:rgba(255,255,255,.95);font:700 300px/1 -apple-system,sans-serif;letter-spacing:-.02em}
 .watch{position:absolute;padding:56px 48px;border-radius:190px;background:linear-gradient(160deg,#3d3f44,#16171a);
  box-shadow:0 0 0 7px #55585e,0 50px 140px rgba(0,0,0,.45)}
 .watch img{display:block;width:100%%;border-radius:110px}
@@ -68,10 +73,12 @@ STOP = "<svg width='40' height='40'><rect x='8' y='8' width='24' height='24' rx=
 
 def device(name, screen):
     pad = f"<div class='pad'><img src='{raw('ipad', screen)}'></div>"
-    if name == "lockscreen":
-        return pad + (f"<div class='live'><div class='row'><div class='ic'>{FIGURE}</div>"
+    if name == "lockscreen":   # an iPad Lock Screen with the workout's Live Activity
+        lock = ("<div class='pad lock'><div class='wall'></div><div class='date'>Thursday 26 November</div>"
+                "<div class='clock'>9:41</div></div>")
+        return lock + (f"<div class='live'><div class='row'><div class='ic'>{FIGURE}</div>"
                       f"<div class='meta'><div class='k'>GetBend · Time left</div><div class='n'>Cat cow</div></div>"
-                      f"<div class='t'>0:28</div></div><div class='bar'><i></i></div>"
+                      f"<div class='t'>0:38</div></div><div class='bar'><i></i></div>"
                       f"<div class='btns'><div class='b' style='background:#3E8CF7'>{PAUSE} Pause</div>"
                       f"<div class='b' style='background:#5f6168'>{STOP} Stop</div></div></div>")
     if name == "watch":

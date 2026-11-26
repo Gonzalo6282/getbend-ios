@@ -17,23 +17,33 @@ WAPP=build/shots/Build/Products/Debug-watchsimulator/GetBendWatch.app
 BUNDLE=com.getbend.stretch; WB=com.getbend.stretch.watchkitapp
 xcrun simctl list devices available > $OUT/simulators.txt
 IPAD=$(grep -oE "iPad Pro 13-inch \([^)]*\)" $OUT/simulators.txt | sort -V | tail -1)
-WATCH=$(grep -oE "Apple Watch Ultra [0-9]+ \(49mm\)" $OUT/simulators.txt | sort -V | tail -1)
-[[ -z $WATCH ]] && WATCH=$(grep -oE "Apple Watch Series [0-9]+ \(46mm\)" $OUT/simulators.txt | sort -V | tail -1)
-echo "iPad: $IPAD / Watch: $WATCH" >> $LOG
+# A Watch that is paired with an iPhone simulator (no "disconnected" icon), Ultra preferred.
+read WATCH WPHONE <<< $(xcrun simctl list pairs -j | python3 -c "
+import json,sys,re
+pairs=json.load(sys.stdin)['pairs'].values()
+def rank(p):
+    n=p['watch']['name']; m=re.search(r'(\d+)',n); v=int(m.group(1)) if m else 0
+    return (('Ultra' in n and '49mm' in n), ('46mm' in n), v)
+best=max(pairs,key=rank)
+print(best['watch']['udid'],best['phone']['udid'])")
+
 ARGS=(-premium -demoProgress -AppleLanguages "(en)" -AppleLocale en_US)
 {
+echo "iPad: $IPAD / Watch: $WATCH (paired with $WPHONE)"
 echo "Apple Watch screens…"
+xcrun simctl boot "$WPHONE"; xcrun simctl bootstatus "$WPHONE" -b >/dev/null
 xcrun simctl boot "$WATCH"; xcrun simctl bootstatus "$WATCH" -b >/dev/null
+sleep 10
 xcrun simctl status_bar "$WATCH" override --time 9:41
 xcrun simctl install "$WATCH" "$WAPP"
 for S in home timer done; do
-  xcrun simctl terminate "$WATCH" $WB
+  xcrun simctl terminate "$WATCH" $WB; sleep 3
   xcrun simctl launch "$WATCH" $WB -watchDemo $S -watchExercise 0
   [[ $S == timer ]] && sleep 16 || sleep 8
   xcrun simctl io "$WATCH" screenshot $OUT/raw/watch/$S.png
   echo "watch $S"
 done
-xcrun simctl shutdown "$WATCH"
+xcrun simctl shutdown "$WATCH"; xcrun simctl shutdown "$WPHONE"
 echo "iPad screens…"
 xcrun simctl boot "$IPAD"; xcrun simctl bootstatus "$IPAD" -b >/dev/null
 xcrun simctl ui "$IPAD" appearance light
