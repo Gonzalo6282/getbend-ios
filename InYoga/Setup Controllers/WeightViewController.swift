@@ -50,6 +50,16 @@ class WeightViewController: UIViewController, UITextFieldDelegate {
         self.supportView.superview?.setNeedsLayout()
     }
     
+    /// Digits only, at most 3 (kg / cm), whatever is typed or pasted.
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        guard string.allSatisfy(\.isNumber) else { return false }
+        let current = textField.text ?? ""
+        guard let r = Range(range, in: current) else { return false }
+        return current.replacingCharacters(in: r, with: string).count <= 3
+    }
+
+    @objc func dismissKeypad() { view.endEditing(true) }
+
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         self.view.endEditing(true)
         
@@ -98,6 +108,14 @@ class WeightViewController: UIViewController, UITextFieldDelegate {
         continueButton.isEnabled = false
         
         weightTextField.keyboardType = UIKeyboardType.numberPad
+        // Not a phone number: no "iPhone +34…" suggestion above the keyboard.
+        weightTextField.textContentType = nil
+        weightTextField.autocorrectionType = .no
+        weightTextField.spellCheckingType = .no
+        // The number pad has no return key: tapping outside closes it.
+        let tap = UITapGestureRecognizer(target: self, action: #selector(dismissKeypad))
+        tap.cancelsTouchesInView = false
+        view.addGestureRecognizer(tap)
     }
 
 }
