@@ -36,6 +36,17 @@ jobs:
           # SliceLibrary is public; a token is only needed if it goes private again.
           [ -z "$SLICE_LIBRARY_TOKEN" ] && exit 0
           git config --global url."https://x-access-token:${SLICE_LIBRARY_TOKEN}@github.com/Gonzalo6282/SliceLibrary".insteadOf "https://github.com/Gonzalo6282/SliceLibrary"
+      - name: StoreKit test file matches the app's products
+        run: |
+          python3 - <<'PY'
+          import json, re
+          sk = json.load(open("GetBend.storekit"))
+          ids = [s["productID"] for g in sk["subscriptionGroups"] for s in g["subscriptions"]]
+          src = open("InYoga/Services/Premium.swift").read()
+          app = re.findall(r'static let (?:monthly|annual) = "([^"]+)"', src)
+          assert sorted(ids) == sorted(app), (ids, app)
+          print("StoreKit products:", ids)
+          PY
       - name: Generate the Xcode project
         run: |
           brew install xcodegen

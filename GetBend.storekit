@@ -1,0 +1,92 @@
+{
+  "identifier" : "6F2E8B7A-3C1D-4E5F-9A0B-1C2D3E4F5A6B",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6741329567",
+    "_developerTeamID" : "RWU3CTWA22",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "21629985",
+      "localizations" : [
+        {
+          "description" : "GetBend Premium",
+          "displayName" : "GetBend Premium",
+          "locale" : "en_US"
+        }
+      ],
+      "name" : "GetBend Subscription Group",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "9.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6741421682",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Monthly subscription",
+              "displayName" : "GetBend Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "getbend.montlhy.999",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Monthly",
+          "subscriptionGroupID" : "21629985",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "39.99",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "6741421945",
+          "introductoryOffer" : {
+            "internalID" : "A1B2C3D4-0003-4D00-8000-000000000003",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P3D"
+          },
+          "localizations" : [
+            {
+              "description" : "Annual subscription",
+              "displayName" : "GetBend Annual",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "getbend.annual.3499",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Annual",
+          "subscriptionGroupID" : "21629985",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

@@ -24,11 +24,17 @@ enum Premium {
     @MainActor
     static func configure() {
         PurchaseManager.shared.configure(PurchaseConfig(
-            revenueCatAPIKey: revenueCatApiKey,
+            // Run from Xcode with GetBend.storekit: StoreKit 2 directly, no RevenueCat.
+            revenueCatAPIKey: isStoreKitTesting ? nil : revenueCatApiKey,
             entitlement: entitlement,
             productIDs: productIDs,
             forcePremium: ProcessInfo.processInfo.arguments.contains("-premium")
         ))
+    }
+
+    /// True when Xcode runs the app with GetBend.storekit (the scheme's launch argument).
+    static var isStoreKitTesting: Bool {
+        ProcessInfo.processInfo.arguments.contains("-storekitTesting")
     }
 
     /// Calls `completion` on the main thread with the user's Premium status.

@@ -1,0 +1,45 @@
+# GetBend (iOS)
+
+Stretching app: Flexibility Stretching: GetBend on the App Store
+(com.getbend.stretch, App Store ID 6741329567). Slice of Life Ltd.
+
+## Open the project
+
+The Xcode project is generated from `project.yml`:
+
+```sh
+brew install xcodegen      # once
+xcodegen generate          # after every pull, or when files are added
+open InYoga.xcodeproj
+```
+
+Xcode downloads the Swift packages (SliceLibrary, RevenueCat, Firebase, Lottie) the first time.
+
+## Run on your iPhone
+
+1. Plug in the iPhone (or pick it over Wi-Fi), and select it at the top of Xcode.
+2. Signing: target InYoga › Signing & Capabilities › Team: Slice of Life Ltd (RWU3CTWA22).
+3. Press Run (⌘R).
+
+## Test purchases (StoreKit file)
+
+Running from Xcode uses **GetBend.storekit**: Monthly $9.99, Annual $39.99 with a
+3-day free trial. Nothing is charged and nothing reaches App Store Connect or RevenueCat.
+
+- Xcode › Debug › StoreKit › Manage Transactions: see, refund or delete test purchases
+  (delete them to become a free user again).
+- Editor › (with GetBend.storekit open): change prices, speed up renewals, make purchases fail.
+
+To test the real sandbox through RevenueCat instead: Product › Scheme › Edit Scheme › Run ›
+Options › StoreKit Configuration: None, and untick the `-storekitTesting` argument.
+
+## Content
+
+- Workouts: `https://vpn.getbend.co.uk/yoga.json` on the server (no app update needed).
+- Stretches (Home's top row): `InYoga/Menu Controller/Model/Collection.swift`, videos in
+  `Offline Exercises`, images in Assets › Menu Images › Stretch Images.
+
+## Tests
+
+GitHub builds and tests every push on iOS 17 and iOS 26 simulators (`.github/workflows/ci.yml`).
+Locally: Product › Test (⌘U).

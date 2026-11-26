@@ -115,6 +115,14 @@ schemes:
       targets:
         InYoga: all
         InYogaTests: [test]
+    run:
+      config: Debug
+      # Purchases on a simulator or a phone run from Xcode use GetBend.storekit
+      # (Monthly $9.99, Annual $39.99 with a 3-day trial): no real money, no
+      # App Store Connect or RevenueCat needed. See README.
+      storeKitConfiguration: GetBend.storekit
+      commandLineArguments:
+        "-storekitTesting": true
     test:
       targets:
         - InYogaTests
