@@ -47,6 +47,8 @@ extension PushNotifications: UNUserNotificationCenterDelegate {
         _ center: UNUserNotificationCenter, willPresent notification: UNNotification,
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
+        // The workout's own "done" alert isn't needed while the app is open.
+        if notification.request.identifier == "workout-done" { return completionHandler([]) }
         completionHandler([.banner, .sound, .list])
     }
 

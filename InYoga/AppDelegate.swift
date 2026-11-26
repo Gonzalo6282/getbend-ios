@@ -15,6 +15,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         AppAnalytics.shared.configure(AnalyticsConfig(consentKey: "analyticsEnabled", consentPolicy: .askInEuropeOnly))
         Premium.configure()
         PushNotifications.shared.configure(application: application)
+        importLegacyHistory()
+        WatchSync.shared.activate()
+        LiveWorkout.shared.start()
         #if DEBUG
         // Layout screenshots (-screen) skip the permission alert.
         if DebugScreens.requested == nil { PushNotifications.shared.requestPermission() }
@@ -24,12 +27,26 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return true
     }
 
+    /// GetBend 1.0 kept finished sessions in Core Data (Records tab);
+    /// copy them into the session log once, so Progress shows them.
+    private func importLegacyHistory() {
+        let store = ProgressStore()
+        guard !store.defaults.bool(forKey: "sessionLogImportedLegacy") else { return }
+        let request: NSFetchRequest<DataApp> = DataApp.fetchRequest()
+        let records = (try? persistentContainer.viewContext.fetch(request)) ?? []
+        store.importLegacy(records.map {
+            (date: $0.currentDate ?? "", name: $0.exerciseName ?? "Workout",
+             duration: $0.exerciseDuration ?? "", level: $0.exerciseLevel)
+        })
+    }
+
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         PushNotifications.shared.didRegister(deviceToken: deviceToken)
     }
 
     func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
-        return UIInterfaceOrientationMask(rawValue: UIInterfaceOrientationMask.portrait.rawValue)
+        // iPhone: portrait, as in 1.0. iPad: any way round (stands and cases are often landscape).
+        return UIDevice.isPad ? .all : .portrait
     }
     
     func applicationWillTerminate(_ application: UIApplication) {

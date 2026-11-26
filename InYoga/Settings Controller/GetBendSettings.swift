@@ -128,7 +128,9 @@ extension UIViewController {
             }
         )
         host = UIHostingController(rootView: view)
-        host?.modalPresentationStyle = .fullScreen
+        // iPad: a sheet in the middle of the screen; iPhone: full screen as before.
+        host?.modalPresentationStyle = UIDevice.isPad ? .pageSheet : .fullScreen
+        host?.isModalInPresentation = true
         if let host { present(host, animated: true) }
     }
 }

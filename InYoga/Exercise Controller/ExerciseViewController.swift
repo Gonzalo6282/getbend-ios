@@ -31,6 +31,52 @@ class ExerciseViewController: UIViewController {
         
         userInterfaceConfiguration()
         startTimer()
+
+        // Lock Screen / Dynamic Island timer with Pause and Stop.
+        LiveWorkout.shared.screen = self
+        LiveWorkout.shared.begin(name: Constants.titleCaptionPass, kind: Constants.isOnline ? .workout : .stretch,
+                                 totalSeconds: totalSeconds, remaining: progressView.remainingTime)
+
+        // Tap the countdown to pause or resume.
+        progressView.isUserInteractionEnabled = true
+        progressView.isAccessibilityElement = true
+        progressView.accessibilityTraits = .button
+        progressView.accessibilityLabel = "Pause"
+        progressView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(togglePause)))
+
+        // Back from the Lock Screen: the countdown catches up with the clock.
+        NotificationCenter.default.addObserver(self, selector: #selector(cameBack),
+                                               name: UIApplication.willEnterForegroundNotification, object: nil)
+    }
+
+    private var totalSeconds: Int {
+        let value = Int(Constants.exerciseTimePass) ?? 0
+        return Constants.isOnline ? value * 60 : value
+    }
+
+    /// Paused by the person (not by leaving the screen).
+    private var pausedByUser = false
+
+    @objc private func togglePause() {
+        hapticFeedback()
+        if pausedByUser {
+            pausedByUser = false
+            progressView.resume()
+            player.play()
+            progressView.accessibilityLabel = "Pause"
+            LiveWorkout.shared.resumed(name: Constants.titleCaptionPass, remaining: progressView.remainingTime)
+        } else {
+            pausedByUser = true
+            progressView.pause()
+            player.pause()
+            progressView.accessibilityLabel = "Resume"
+            LiveWorkout.shared.paused(remaining: progressView.remainingTime)
+        }
+    }
+
+    @objc private func cameBack() {
+        guard !pausedByUser, progressView.remainingTime > 0 else { return }
+        player.play()
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -41,6 +87,10 @@ class ExerciseViewController: UIViewController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         playerLayer?.frame = videoView.bounds
+        // The videos are landscape. iPad upright: show the whole video;
+        // otherwise fill the screen as in 1.0.
+        let upright = videoView.bounds.height > videoView.bounds.width
+        playerLayer?.videoGravity = UIDevice.isPad && upright ? .resizeAspect : .resizeAspectFill
     }
     
     override func viewWillDisappear(_ animated: Bool) {
@@ -50,6 +100,7 @@ class ExerciseViewController: UIViewController {
     }
 
     deinit {
+        NotificationCenter.default.removeObserver(self)
         statusObserver?.invalidate()
         player.pause()
         // A paused countdown keeps its timer (and view) alive; stop it for good.
@@ -59,6 +110,7 @@ class ExerciseViewController: UIViewController {
     @IBAction func backToMenu(_ sender: Any) {
         hapticFeedback()
         
+        LiveWorkout.shared.cancel()
         player.pause()
         performSegue(withIdentifier: "go_to_app", sender: self)
     }
@@ -147,8 +199,14 @@ class ExerciseViewController: UIViewController {
     }
 }
 
+extension ExerciseViewController: LiveWorkoutScreen {
+    func liveWorkoutToggle() { togglePause() }
+    func liveWorkoutStop() { backToMenu(self) }
+}
+
 extension ExerciseViewController: SRCountdownTimerDelegate {
     func timerDidEnd(sender: SRCountdownTimer, elapsedTime: TimeInterval) {
+        LiveWorkout.shared.finished()
         self.performSegue(withIdentifier: "go_to_complete", sender: self)
     }
 }

@@ -33,15 +33,19 @@ class CompleteViewController: UIViewController {
         Rating.prompt.ask(after: .workoutDone, delay: .seconds(1.5))
     }
 
-    /// Minutes for the progress totals (stretches are timed in seconds).
-    private var workoutMinutes: Int {
+    /// This session (workouts are timed in minutes, stretches in seconds).
+    private var session: Session {
         let value = Int(Constants.exerciseTimePass) ?? 0
-        return Constants.isOnline ? value : Int((Double(value) / 60).rounded(.up))
+        return Session(date: .now, name: Constants.titleCaptionPass,
+                       seconds: Constants.isOnline ? value * 60 : value,
+                       kind: Constants.isOnline ? .workout : .stretch,
+                       level: Constants.exerciseLevelPass.isEmpty ? nil : Constants.exerciseLevelPass)
     }
 
     /// The achievement screen, over the 1.0 layout (kept in the storyboard).
     private func showAchievement() {
-        let progress = ProgressStore().recordWorkout(minutes: workoutMinutes)
+        let progress = ProgressStore().record(session)
+        WatchSync.shared.sendProgress()
         let view = AchievementView(
             workoutName: Constants.titleCaptionPass,
             progress: progress,
@@ -67,33 +71,7 @@ class CompleteViewController: UIViewController {
     
     @IBAction func backToMenu(_ sender: Any) {
         hapticFeedback()
-        addRecord()
         performSegue(withIdentifier: "go_to_app", sender: self)
-    }
-    
-    func addRecord() {
-        let now = Date()
-        let formatter = DateFormatter()
-        formatter.timeZone = TimeZone.current
-        formatter.dateFormat = "dd MMMM yy"
-        let dateString = formatter.string(from: now)
-        
-        let coreDataItem = DataApp(context: self.managedObjextContext)
-        coreDataItem.currentDate = dateString
-        coreDataItem.status = emojisArray.randomElement()!
-        coreDataItem.exerciseName = Constants.titleCaptionPass
-        if Constants.isOnline == true {
-            coreDataItem.exerciseDuration = Constants.exerciseTimePass + " min"
-        } else {
-            coreDataItem.exerciseDuration = Constants.exerciseTimePass + " sec"
-        }
-        coreDataItem.exerciseLevel = Constants.exerciseLevelPass
-        
-        do {
-            try self.managedObjextContext.save()
-        } catch {
-            print("Could not save data \(error.localizedDescription)")
-        }
     }
     
     func userInterfaceConfiguration() {

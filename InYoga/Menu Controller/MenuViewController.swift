@@ -37,6 +37,7 @@ class MenuViewController: UIViewController {
         tableView.delegate = self
         
         refreshTable()
+        tableView.centerInColumn()
         
         notifications()
         userInterfaceConfiguration()

@@ -503,9 +503,9 @@
                         <outlet property="premiumView" destination="hSj-vC-ndK" id="Orw-Xk-N0b"/>
                         <outlet property="quoteLabel" destination="qcR-lG-M25" id="Ioi-3L-UHo"/>
                         <outlet property="tableView" destination="yle-R2-9eA" id="wU6-F8-xXa"/>
-                        <segue destination="DKu-q1-Cre" kind="presentation" identifier="go_to_description" modalPresentationStyle="fullScreen" modalTransitionStyle="coverVertical" id="Eoh-ua-WJV"/>
-                        <segue destination="jRj-VZ-oeU" kind="presentation" identifier="user_not_subscribed" modalPresentationStyle="fullScreen" modalTransitionStyle="coverVertical" id="PYS-h8-4Z5"/>
-                        <segue destination="cK1-av-91U" kind="presentation" identifier="go_to_settings" modalPresentationStyle="fullScreen" modalTransitionStyle="coverVertical" id="IZk-9W-Oh5"/>
+                        <segue destination="DKu-q1-Cre" kind="custom" customClass="AdaptivePresentSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_description" id="Eoh-ua-WJV"/>
+                        <segue destination="jRj-VZ-oeU" kind="custom" customClass="AdaptivePresentSegue" customModule="InYoga" customModuleProvider="target" identifier="user_not_subscribed" id="PYS-h8-4Z5"/>
+                        <segue destination="cK1-av-91U" kind="custom" customClass="AdaptivePresentSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_settings" id="IZk-9W-Oh5"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
@@ -718,7 +718,7 @@
                         <outlet property="titleLabel" destination="1HH-2X-gHF" id="O25-ig-jc7"/>
                         <outlet property="workoutLabel" destination="Hde-7Q-va0" id="8r9-bE-ORl"/>
                         <segue destination="wtU-kf-oeW" kind="custom" customClass="ReplaceRootSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_app" id="u41-U4-f3p"/>
-                        <segue destination="I9U-7x-shN" kind="presentation" identifier="go_to_exercise" modalPresentationStyle="fullScreen" modalTransitionStyle="crossDissolve" id="WTn-w4-dgN"/>
+                        <segue destination="I9U-7x-shN" kind="custom" customClass="AdaptivePresentSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_exercise" id="WTn-w4-dgN"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="lmg-pJ-jZM" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -885,7 +885,7 @@
                         <outlet property="spinner" destination="cwr-l1-ZAk" id="ML5-Nb-Dsr"/>
                         <outlet property="videoView" destination="ADM-bU-aU6" id="RUW-jI-e1O"/>
                         <segue destination="wtU-kf-oeW" kind="custom" customClass="ReplaceRootSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_app" id="qoQ-kr-J3U"/>
-                        <segue destination="rVm-RY-oP4" kind="presentation" identifier="go_to_complete" modalPresentationStyle="fullScreen" modalTransitionStyle="coverVertical" id="F3b-vp-3Wq"/>
+                        <segue destination="rVm-RY-oP4" kind="custom" customClass="AdaptivePresentSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_complete" id="F3b-vp-3Wq"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ENZ-h0-2dy" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -1643,8 +1643,8 @@
                         </constraints>
                     </view>
                     <connections>
-                        <segue destination="P3M-Xx-g2x" kind="presentation" identifier="go_to_onboarding" modalPresentationStyle="fullScreen" modalTransitionStyle="crossDissolve" id="O7y-xh-m38"/>
-                        <segue destination="E1C-aX-sm1" kind="presentation" identifier="go_to_setup" modalPresentationStyle="fullScreen" modalTransitionStyle="crossDissolve" id="y5v-BG-hh4"/>
+                        <segue destination="P3M-Xx-g2x" kind="custom" customClass="AdaptivePresentSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_onboarding" id="O7y-xh-m38"/>
+                        <segue destination="E1C-aX-sm1" kind="custom" customClass="AdaptivePresentSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_setup" id="y5v-BG-hh4"/>
                         <segue destination="wtU-kf-oeW" kind="custom" customClass="ReplaceRootSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_app" id="eeh-8z-saR"/>
                     </connections>
                 </viewController>
@@ -1791,7 +1791,7 @@
                         <outlet property="continueButton" destination="8fP-3u-gzP" id="G6E-4M-q6r"/>
                         <outlet property="femaleImageView" destination="K0K-fb-yiK" id="xbf-H4-RXt"/>
                         <outlet property="maleImageView" destination="kcz-H6-oQi" id="DXN-kI-h3y"/>
-                        <segue destination="cvw-bK-28T" kind="presentation" identifier="go_to_age" modalPresentationStyle="fullScreen" modalTransitionStyle="crossDissolve" id="wAg-IO-mhh"/>
+                        <segue destination="cvw-bK-28T" kind="custom" customClass="AdaptivePresentSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_age" id="wAg-IO-mhh"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ufg-G2-WXi" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -1863,7 +1863,7 @@
                         <outlet property="nextButtonOutlet" destination="YzE-zx-oBt" id="lfp-1L-Tud"/>
                         <outlet property="onboardingImageView" destination="2xT-cB-r3E" id="JNZ-su-o9g"/>
                         <outlet property="onboardingTitle" destination="9bV-0N-YFH" id="f5g-fF-Itu"/>
-                        <segue destination="E1C-aX-sm1" kind="presentation" identifier="go_to_setup" modalPresentationStyle="fullScreen" modalTransitionStyle="crossDissolve" id="xt9-bk-0CG"/>
+                        <segue destination="E1C-aX-sm1" kind="custom" customClass="AdaptivePresentSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_setup" id="xt9-bk-0CG"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="NPg-Gt-K4Y" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -1948,7 +1948,7 @@
                     <connections>
                         <outlet property="continueButton" destination="HtY-bA-J2E" id="ke3-wi-Ndy"/>
                         <outlet property="pickerView" destination="bs9-fM-S76" id="O4G-AW-owy"/>
-                        <segue destination="qJO-XN-Cst" kind="presentation" identifier="go_to_weight" modalPresentationStyle="fullScreen" modalTransitionStyle="crossDissolve" id="Rva-VO-RJ7"/>
+                        <segue destination="qJO-XN-Cst" kind="custom" customClass="AdaptivePresentSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_weight" id="Rva-VO-RJ7"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="byt-AQ-9OJ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -2050,7 +2050,7 @@
                         <outlet property="supportView" destination="pUq-67-cz5" id="H9A-KH-jVD"/>
                         <outlet property="underLineView" destination="wBU-74-64r" id="kMD-Ca-V3V"/>
                         <outlet property="weightTextField" destination="Q8u-Ba-Pa0" id="fIS-XT-P86"/>
-                        <segue destination="UNz-wn-1EA" kind="presentation" identifier="go_to_height" modalPresentationStyle="fullScreen" modalTransitionStyle="crossDissolve" id="rkp-a9-7Vw"/>
+                        <segue destination="UNz-wn-1EA" kind="custom" customClass="AdaptivePresentSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_height" id="rkp-a9-7Vw"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="3Fp-7B-NcX" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -2152,7 +2152,7 @@
                         <outlet property="heightTextField" destination="a5I-Vg-bWx" id="weB-nY-rAI"/>
                         <outlet property="supportView" destination="flz-0K-VWm" id="3Wq-BT-mfc"/>
                         <outlet property="underLineView" destination="7Uj-5W-uPE" id="KLE-5R-nUC"/>
-                        <segue destination="7Ag-t8-HwZ" kind="presentation" identifier="go_to_goal" modalPresentationStyle="fullScreen" modalTransitionStyle="crossDissolve" id="y0z-xW-9zs"/>
+                        <segue destination="7Ag-t8-HwZ" kind="custom" customClass="AdaptivePresentSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_goal" id="y0z-xW-9zs"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="1U3-1w-iGi" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -2480,7 +2480,7 @@
                         <outlet property="musclesView" destination="jMj-k2-Q0h" id="daB-8Q-7ce"/>
                         <outlet property="weightImageView" destination="9aa-Yg-T6U" id="6ij-sl-ehL"/>
                         <outlet property="weightView" destination="G5s-Pj-7HC" id="YyJ-m0-Wu1"/>
-                        <segue destination="t0b-NJ-DAI" kind="presentation" identifier="go_to_level" modalPresentationStyle="fullScreen" modalTransitionStyle="crossDissolve" id="y9f-fJ-R2j"/>
+                        <segue destination="t0b-NJ-DAI" kind="custom" customClass="AdaptivePresentSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_level" id="y9f-fJ-R2j"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="wA7-8Z-I49" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -2699,7 +2699,7 @@
                         <outlet property="intermediateImageView" destination="drm-zr-8hf" id="47k-8k-uO0"/>
                         <outlet property="intermediateLabel" destination="A5a-ug-P0H" id="mKH-1d-viB"/>
                         <outlet property="intermediateView" destination="SZy-59-nSK" id="BeO-VT-tqB"/>
-                        <segue destination="XP0-ui-HY1" kind="presentation" identifier="go_to_name" modalPresentationStyle="fullScreen" modalTransitionStyle="crossDissolve" id="7H7-bb-VQo"/>
+                        <segue destination="XP0-ui-HY1" kind="custom" customClass="AdaptivePresentSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_name" id="7H7-bb-VQo"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Seb-ba-v8w" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -2801,7 +2801,7 @@
                         <outlet property="nameTextField" destination="KBB-Qz-KYT" id="QC1-y6-r9U"/>
                         <outlet property="supportView" destination="oY6-po-YG2" id="4Hh-y4-sj4"/>
                         <outlet property="underLineView" destination="98w-Q0-dSM" id="Qh8-7P-cg4"/>
-                        <segue destination="M2H-QT-dFt" kind="presentation" identifier="go_to_finish" modalPresentationStyle="fullScreen" modalTransitionStyle="crossDissolve" id="jVZ-yA-tmr"/>
+                        <segue destination="M2H-QT-dFt" kind="custom" customClass="AdaptivePresentSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_finish" id="jVZ-yA-tmr"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="kh0-t0-rpi" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -3694,8 +3694,8 @@
                         <outlet property="offerView" destination="yWW-Jc-48B" id="EWS-FG-6Oa"/>
                         <outlet property="tableView" destination="WNO-NI-bH0" id="fKN-1q-yPP"/>
                         <segue destination="wtU-kf-oeW" kind="custom" customClass="ReplaceRootSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_app" id="nqS-rn-ZeI"/>
-                        <segue destination="jRj-VZ-oeU" kind="presentation" identifier="user_not_subscribed" modalPresentationStyle="fullScreen" modalTransitionStyle="crossDissolve" id="vlO-F5-u9H"/>
-                        <segue destination="E1C-aX-sm1" kind="presentation" identifier="go_to_setup" modalPresentationStyle="fullScreen" modalTransitionStyle="crossDissolve" id="w5r-Uc-Y5L"/>
+                        <segue destination="jRj-VZ-oeU" kind="custom" customClass="AdaptivePresentSegue" customModule="InYoga" customModuleProvider="target" identifier="user_not_subscribed" id="vlO-F5-u9H"/>
+                        <segue destination="E1C-aX-sm1" kind="custom" customClass="AdaptivePresentSegue" customModule="InYoga" customModuleProvider="target" identifier="go_to_setup" id="w5r-Uc-Y5L"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="og3-88-Bzl" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>

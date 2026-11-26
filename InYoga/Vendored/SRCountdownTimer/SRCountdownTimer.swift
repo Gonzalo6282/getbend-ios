@@ -53,7 +53,17 @@ public class SRCountdownTimer: UIView {
     private var totalTime: TimeInterval = 1
     private var elapsedTime: TimeInterval = 0
     private var interval: TimeInterval = 1 // Interval which is set by a user
-    private let fireInterval: TimeInterval = 0.01 // ~60 FPS
+    // GetBend: 30 redraws a second (was 100), and time comes from the clock
+    // (was +0.01 per tick), so it stays right after the phone is locked.
+    private let fireInterval: TimeInterval = 1.0 / 30
+    private var runStartedAt: Date?
+    private var elapsedBeforeRun: TimeInterval = 0
+
+    /// Seconds left (by the clock).
+    public var remainingTime: TimeInterval {
+        max(0, totalTime - elapsedBeforeRun - (runStartedAt.map { Date().timeIntervalSince($0) } ?? 0))
+    }
+    public var isPaused: Bool { runStartedAt == nil }
 
     private lazy var counterLabel: UILabel = {
         let label = UILabel()
@@ -159,6 +169,8 @@ public class SRCountdownTimer: UIView {
         currentCounterValue = beginingValue
 
         timer?.invalidate()
+        elapsedBeforeRun = 0
+        runStartedAt = Date()
         timer = Timer(timeInterval: fireInterval, target: self, selector: #selector(SRCountdownTimer.timerFired(_:)), userInfo: nil, repeats: true)
 
         RunLoop.main.add(timer!, forMode: .common)
@@ -170,6 +182,8 @@ public class SRCountdownTimer: UIView {
      * Pauses the timer with saving the current state
      */
     public func pause() {
+        if let started = runStartedAt { elapsedBeforeRun += Date().timeIntervalSince(started) }
+        runStartedAt = nil
         timer?.fireDate = Date.distantFuture
 
         delegate?.timerDidPause?(sender: self)
@@ -179,6 +193,7 @@ public class SRCountdownTimer: UIView {
      * Resumes the timer from the current state
      */
     public func resume() {
+        if runStartedAt == nil { runStartedAt = Date() }
         timer?.fireDate = Date()
 
         delegate?.timerDidResume?(sender: self)
@@ -189,6 +204,8 @@ public class SRCountdownTimer: UIView {
      */
     public func reset() {
         self.currentCounterValue = 0
+        runStartedAt = nil
+        elapsedBeforeRun = 0
         timer?.invalidate()
         self.elapsedTime = 0
         setNeedsDisplay()
@@ -216,7 +233,7 @@ public class SRCountdownTimer: UIView {
 
     // MARK: Private methods
     @objc private func timerFired(_ timer: Timer) {
-        elapsedTime += fireInterval
+        elapsedTime = elapsedBeforeRun + (runStartedAt.map { Date().timeIntervalSince($0) } ?? 0)
 
         if elapsedTime <= totalTime {
             setNeedsDisplay()

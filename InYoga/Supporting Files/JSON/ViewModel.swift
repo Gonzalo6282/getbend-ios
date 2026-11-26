@@ -50,8 +50,15 @@ class ViewModel {
             DispatchQueue.main.async {
                 self?.jsonModels = feed.models
                 completion(feed.title)
+                WatchSync.shared.sendProgress()
             }
         }.resume()
+    }
+
+    /// The last saved list (for the Apple Watch).
+    static func savedModels() -> [JSONModel] {
+        guard let data = try? Data(contentsOf: savedFeed), let feed = parse(data) else { return [] }
+        return feed.models
     }
 
     /// Same decoding as 1.0 (the file is read as Windows-1250 text).

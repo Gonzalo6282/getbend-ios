@@ -1,80 +1,45 @@
-
-
+import SwiftUI
 import UIKit
-import CoreData
 
+/// The second tab: Progress (ProgressScreen). It replaces 1.0's Records list,
+/// whose history is copied into the session log at first launch.
 class RecordsViewController: UIViewController {
-    
+
+    // 1.0's list, still in the storyboard; hidden.
     @IBOutlet weak var messageView: UIView!
     @IBOutlet weak var tableView: UITableView!
-    
-    var dataApp = [DataApp]()
-    var managedObjextContext: NSManagedObjectContext!
-    var recordsArray: [CGFloat]! = []
+
+    private let model = ProgressModel()
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        overrideUserInterfaceStyle = .light
+        tabBarItem.accessibilityLabel = "Progress"
+        messageView?.isHidden = true
+        tableView?.isHidden = true
 
-        managedObjextContext = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
-        loadData()
-        
-        tableView.dataSource = self
-        tableView.delegate = self
-        
-        userInterfaceConfiguration()
+        let host = UIHostingController(rootView: ProgressScreen(model: model, onStart: { [weak self] in
+            self?.tabBarController?.selectedIndex = 0
+        }))
+        addChild(host)
+        host.view.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(host.view)
+        NSLayoutConstraint.activate([
+            host.view.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            host.view.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            host.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            host.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+        ])
+        host.didMove(toParent: self)
+
+        // Sessions from the Apple Watch can arrive while this tab is open.
+        NotificationCenter.default.addObserver(forName: ProgressStore.didChange, object: nil, queue: .main) { [weak self] _ in
+            self?.model.reload()
+        }
     }
 
     override func viewWillAppear(_ animated: Bool) {
-        checkCoreData()
-    }
-    
-    func loadData(){
-        let dataRequest: NSFetchRequest<DataApp> = DataApp.fetchRequest()
-        
-        do {
-            dataApp = try managedObjextContext.fetch(dataRequest).reversed()
-            self.tableView.reloadData()
-        } catch {
-            print("Could not load data from database \(error.localizedDescription)")
-        }
-    }
-    
-    func checkCoreData() {
-        if dataApp.count == 0 {
-            print("CORE DATA IS EMPTY")
-            messageView.isHidden = false
-        } else {
-            print("CORE DATA IS NOT EMPTY")
-            messageView.isHidden = true
-        }
-    }
-    
-    func userInterfaceConfiguration() {
-        overrideUserInterfaceStyle = .light
-    }
-}
-
-extension RecordsViewController: UITableViewDelegate, UITableViewDataSource {
-    
-    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return dataApp.count
-    }
-    
-    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        
-        let cell = tableView.dequeueReusableCell(withIdentifier: "RecordsCell", for: indexPath) as! RecordsCell
-        let coreDataItem = dataApp[indexPath.row]
-        
-        cell.statusLabel.text = coreDataItem.status
-        cell.exerciseLabel.text = coreDataItem.exerciseName
-        cell.durationLabel.text = coreDataItem.exerciseDuration
-        cell.datelabel.text = coreDataItem.currentDate
-        cell.exerciseLevelLabel.text = coreDataItem.exerciseLevel
-        
-        return cell
-    }
-    
-    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 135
+        super.viewWillAppear(animated)
+        model.reload()
     }
 }

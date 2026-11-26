@@ -194,6 +194,3 @@ struct ShareCard: View {
     }
 }
 
-private func urbanist(_ size: CGFloat, _ weight: Font.Weight) -> Font {
-    .custom("Urbanist", size: size).weight(weight)
-}

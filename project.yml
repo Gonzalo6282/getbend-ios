@@ -6,6 +6,7 @@ options:
   bundleIdPrefix: com.getbend
   deploymentTarget:
     iOS: "17.0"
+    watchOS: "10.0"
   createIntermediateGroups: true
   developmentLanguage: en
 
@@ -39,6 +40,7 @@ targets:
     type: application
     platform: iOS
     sources:
+      - path: Shared
       - path: InYoga
         excludes:
           - "**/._*"
@@ -58,16 +60,20 @@ targets:
         INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
-        # iPad: portrait, full screen (the screens are designed for portrait).
-        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown"
+        # iPad: any orientation, full screen (no Split View). Phone-designed
+        # screens open as centered cards there (AdaptivePresentSegue).
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_UIRequiresFullScreen: YES
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_NSSupportsLiveActivities: YES
         CODE_SIGN_ENTITLEMENTS: InYoga/InYoga.entitlements
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
     dependencies:
+      - target: GetBendWidgets
+      - target: GetBendWatch
       - package: SliceLibrary
         product: SliceUI
       - package: SliceLibrary
@@ -96,6 +102,54 @@ targets:
           if [ "$ACTION" = "install" ] && [ -f "${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run" ]; then
             "${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run"
           fi
+
+  # Lock Screen and Dynamic Island timer (Live Activity).
+  GetBendWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+        excludes:
+          - Info.plist
+      - path: Shared/WorkoutActivity.swift
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: GetBend
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.getbend.stretch.widgets
+        PRODUCT_NAME: GetBendWidgets
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES
+
+  # Apple Watch app: works on its own, sends finished sessions to the iPhone.
+  GetBendWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: GetBendWatch
+        excludes:
+          - Info.plist
+      - path: Shared/Session.swift
+    info:
+      path: GetBendWatch/Info.plist
+      properties:
+        CFBundleDisplayName: GetBend
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.getbend.stretch
+        WKRunsIndependentlyOfCompanionApp: false
+        WKBackgroundModes: [physical-therapy]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.getbend.stretch.watchkitapp
+        PRODUCT_NAME: GetBendWatch
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "4"
+        SKIP_INSTALL: YES
 
   InYogaTests:
     type: bundle.unit-test

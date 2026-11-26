@@ -204,6 +204,7 @@ class DraftSubscriptionViewController: UIViewController {
             isBuying = false
             switch outcome {
             case .purchased:
+                WatchSync.shared.sendProgress()
                 dismiss(animated: true, completion: nil)
             case .failed(let message):
                 showMessage(title: "Purchase failed", message: message)
@@ -218,6 +219,7 @@ class DraftSubscriptionViewController: UIViewController {
         hapticFeedback()
         Task { @MainActor in
             if await PurchaseManager.shared.restore() {
+                WatchSync.shared.sendProgress()
                 dismiss(animated: true, completion: nil)
             } else {
                 showMessage(title: "Restore purchases", message: "No active subscription was found for this Apple ID.")
