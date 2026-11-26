@@ -16,8 +16,8 @@ enum Premium {
     static let productIDs = [ProductID.monthly, ProductID.annual]
 
     enum ProductID {
-        static let monthly = "getbend_monthly"
-        static let annual = "getbend_annual"
+        static let monthly = "getbend.montlhy.999"  // spelling as created in App Store Connect
+        static let annual = "getbend.annual.3499"
     }
 
     /// Call once at launch.
