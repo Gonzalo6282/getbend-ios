@@ -2,6 +2,9 @@
 import UIKit
 import Lottie
 import CoreData
+import SliceRating
+import SliceUI
+import SwiftUI
 
 class CompleteViewController: UIViewController {
     
@@ -17,6 +20,49 @@ class CompleteViewController: UIViewController {
         managedObjextContext = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
 
         userInterfaceConfiguration()
+        showAchievement()
+    }
+
+    private var askedForRating = false
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        // Apple's rating pop-up at the happy moment (see Rating); once per screen.
+        guard !askedForRating else { return }
+        askedForRating = true
+        Rating.prompt.ask(after: .workoutDone, delay: .seconds(1.5))
+    }
+
+    /// Minutes for the progress totals (stretches are timed in seconds).
+    private var workoutMinutes: Int {
+        let value = Int(Constants.exerciseTimePass) ?? 0
+        return Constants.isOnline ? value : Int((Double(value) / 60).rounded(.up))
+    }
+
+    /// The achievement screen, over the 1.0 layout (kept in the storyboard).
+    private func showAchievement() {
+        let progress = ProgressStore().recordWorkout(minutes: workoutMinutes)
+        let view = AchievementView(
+            workoutName: Constants.titleCaptionPass,
+            progress: progress,
+            onShare: { [weak self] image, message in self?.share(image: image, message: message) },
+            onRate: { UIApplication.shared.open(AppIdentity.getBend.writeReviewURL) },
+            onDone: { [weak self] in self?.backToMenu(self as Any) }
+        )
+        let host = UIHostingController(rootView: view)
+        addChild(host)
+        host.view.frame = self.view.bounds
+        host.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        self.view.addSubview(host.view)
+        host.didMove(toParent: self)
+    }
+
+    private func share(image: UIImage, message: String) {
+        hapticFeedback()
+        let sheet = UIActivityViewController(activityItems: [image, message], applicationActivities: nil)
+        sheet.popoverPresentationController?.sourceView = view
+        sheet.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.maxY - 120, width: 1, height: 1)
+        present(sheet, animated: true)
     }
     
     @IBAction func backToMenu(_ sender: Any) {
