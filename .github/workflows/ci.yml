@@ -29,6 +29,14 @@ jobs:
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v5
+      - name: Allow reading the private SliceLibrary
+        env:
+          SLICE_LIBRARY_TOKEN: ${{ secrets.SLICE_LIBRARY_TOKEN }}
+        run: |
+          if [ -z "$SLICE_LIBRARY_TOKEN" ]; then
+            echo "::error::Add the SLICE_LIBRARY_TOKEN secret (read-only access to Gonzalo6282/SliceLibrary)"; exit 1
+          fi
+          git config --global url."https://x-access-token:${SLICE_LIBRARY_TOKEN}@github.com/Gonzalo6282/SliceLibrary".insteadOf "https://github.com/Gonzalo6282/SliceLibrary"
       - name: Generate the Xcode project
         run: |
           brew install xcodegen
@@ -64,8 +72,9 @@ jobs:
           xcodebuild test -project InYoga.xcodeproj -scheme InYoga \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath TestResults.xcresult \
+            -scmProvider system \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning: .*deprecated|Test Case|Executed|BUILD" || true
-          grep -q "** TEST SUCCEEDED **" build.log || {
+          grep -qF "** TEST SUCCEEDED **" build.log || {
             grep -E "error:" build.log | sort -u | head -40 | while IFS= read -r l; do echo "::error title=build::$l"; done
             tail -60 build.log
             exit 1
