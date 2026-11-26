@@ -48,9 +48,7 @@ jobs:
           print("StoreKit products:", ids)
           PY
       - name: Generate the Xcode project
-        run: |
-          brew install xcodegen
-          xcodegen generate
+        run: ./generate.sh
       - name: Pick a simulator
         id: sim
         run: |
@@ -98,3 +96,21 @@ jobs:
             TestResults.xcresult
             build.log
           retention-days: 7
+
+  screens:
+    # Every screen on small/large iPhones and iPads, saved as an artifact to review.
+    runs-on: macos-26
+    timeout-minutes: 60
+    name: Screenshots (iPhone and iPad)
+    steps:
+      - uses: actions/checkout@v5
+      - name: Generate the Xcode project
+        run: ./generate.sh
+      - name: Take screenshots
+        run: scripts/screenshots.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots
+          retention-days: 14

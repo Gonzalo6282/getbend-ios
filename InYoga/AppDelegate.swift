@@ -15,7 +15,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         AppAnalytics.shared.configure(AnalyticsConfig(consentKey: "analyticsEnabled", consentPolicy: .askInEuropeOnly))
         Premium.configure()
         PushNotifications.shared.configure(application: application)
+        #if DEBUG
+        // Layout screenshots (-screen) skip the permission alert.
+        if DebugScreens.requested == nil { PushNotifications.shared.requestPermission() }
+        #else
         PushNotifications.shared.requestPermission()
+        #endif
         return true
     }
 

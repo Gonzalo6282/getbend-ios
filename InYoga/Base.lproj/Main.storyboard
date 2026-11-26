@@ -22,7 +22,7 @@
         <!--Menu View Controller-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="MenuViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="MenuViewController" id="BYZ-38-t0r" customClass="MenuViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -515,7 +515,7 @@
         <!--Description View Controller-->
         <scene sceneID="8qr-5c-EqV">
             <objects>
-                <viewController id="DKu-q1-Cre" customClass="DescriptionViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="DescriptionViewController" id="DKu-q1-Cre" customClass="DescriptionViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="kwz-Je-exW">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -728,7 +728,7 @@
         <!--Exercise View Controller-->
         <scene sceneID="Oh5-ja-U6w">
             <objects>
-                <viewController id="I9U-7x-shN" customClass="ExerciseViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="ExerciseViewController" id="I9U-7x-shN" customClass="ExerciseViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="cRU-Ye-QjY">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -895,7 +895,7 @@
         <!--Tab Bar Controller-->
         <scene sceneID="W36-9R-Tfn">
             <objects>
-                <tabBarController automaticallyAdjustsScrollViewInsets="NO" id="wtU-kf-oeW" customClass="MainTabBarController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <tabBarController storyboardIdentifier="MainTabBarController" automaticallyAdjustsScrollViewInsets="NO" id="wtU-kf-oeW" customClass="MainTabBarController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <toolbarItems/>
                     <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" itemPositioning="centered" id="bmx-CA-chK">
                         <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
@@ -917,7 +917,7 @@
         <!--Online View Controller-->
         <scene sceneID="I9V-UK-uSb">
             <objects>
-                <viewController id="d8d-80-owq" customClass="OnlineViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="OnlineViewController" id="d8d-80-owq" customClass="OnlineViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="p4V-2a-Qvb">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1203,7 +1203,7 @@
         <!--Records View Controller-->
         <scene sceneID="278-hN-Wtz">
             <objects>
-                <viewController id="1Ha-rW-vEf" customClass="RecordsViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="RecordsViewController" id="1Ha-rW-vEf" customClass="RecordsViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Hzo-kg-wul">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1464,7 +1464,7 @@
         <!--Complete View Controller-->
         <scene sceneID="bIO-Wo-b4v">
             <objects>
-                <viewController id="rVm-RY-oP4" customClass="CompleteViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="CompleteViewController" id="rVm-RY-oP4" customClass="CompleteViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="neN-uv-d5z">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1569,7 +1569,7 @@
         <!--Splash View Controller-->
         <scene sceneID="jru-7X-3Sk">
             <objects>
-                <viewController id="mbm-LU-T8B" customClass="SplashViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="SplashViewController" id="mbm-LU-T8B" customClass="SplashViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="eGu-h7-zaa">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1655,7 +1655,7 @@
         <!--Gender View Controller-->
         <scene sceneID="rLb-JC-ye7">
             <objects>
-                <viewController id="E1C-aX-sm1" customClass="GenderViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="GenderViewController" id="E1C-aX-sm1" customClass="GenderViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="cMB-YQ-Ckd">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1801,7 +1801,7 @@
         <!--Onboarding View Controller-->
         <scene sceneID="e7x-tC-NpN">
             <objects>
-                <viewController id="P3M-Xx-g2x" customClass="OnboardingViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="OnboardingViewController" id="P3M-Xx-g2x" customClass="OnboardingViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Y2x-Yu-Wya">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1873,7 +1873,7 @@
         <!--Age View Controller-->
         <scene sceneID="fl2-ht-MW7">
             <objects>
-                <viewController id="cvw-bK-28T" customClass="AgeViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="AgeViewController" id="cvw-bK-28T" customClass="AgeViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="F4f-Ex-12F">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1958,7 +1958,7 @@
         <!--Weight View Controller-->
         <scene sceneID="4GH-sx-xfj">
             <objects>
-                <viewController id="qJO-XN-Cst" customClass="WeightViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="WeightViewController" id="qJO-XN-Cst" customClass="WeightViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="hme-gf-Hl3">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2060,7 +2060,7 @@
         <!--Height View Controller-->
         <scene sceneID="Rde-lM-JDP">
             <objects>
-                <viewController id="UNz-wn-1EA" customClass="HeightViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="HeightViewController" id="UNz-wn-1EA" customClass="HeightViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="u5Q-vc-lcG">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2162,7 +2162,7 @@
         <!--Goals View Controller-->
         <scene sceneID="vG3-Uu-Q3j">
             <objects>
-                <viewController id="7Ag-t8-HwZ" customClass="GoalsViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="GoalsViewController" id="7Ag-t8-HwZ" customClass="GoalsViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="yWd-As-fIm">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2490,7 +2490,7 @@
         <!--Level View Controller-->
         <scene sceneID="Lkk-fH-rjF">
             <objects>
-                <viewController id="t0b-NJ-DAI" customClass="LevelViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="LevelViewController" id="t0b-NJ-DAI" customClass="LevelViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="c2R-26-0ZF">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2709,7 +2709,7 @@
         <!--Name View Controller-->
         <scene sceneID="0cA-mW-Lvt">
             <objects>
-                <viewController id="XP0-ui-HY1" customClass="NameViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="NameViewController" id="XP0-ui-HY1" customClass="NameViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="gqe-1V-QN9">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2811,7 +2811,7 @@
         <!--Finish View Controller-->
         <scene sceneID="cUb-ft-qck">
             <objects>
-                <viewController id="M2H-QT-dFt" customClass="FinishViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="FinishViewController" id="M2H-QT-dFt" customClass="FinishViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="joU-Br-J87">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2975,7 +2975,7 @@
         <!--Draft Subscription View Controller-->
         <scene sceneID="RVx-05-MzB">
             <objects>
-                <viewController id="jRj-VZ-oeU" customClass="DraftSubscriptionViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="DraftSubscriptionViewController" id="jRj-VZ-oeU" customClass="DraftSubscriptionViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="439-04-vJf">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -3334,7 +3334,7 @@
         <!--Home-->
         <scene sceneID="iNb-cR-etC">
             <objects>
-                <viewController id="cK1-av-91U" customClass="SettingsViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="SettingsViewController" id="cK1-av-91U" customClass="SettingsViewController" customModule="InYoga" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="vV0-LS-cgl">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>

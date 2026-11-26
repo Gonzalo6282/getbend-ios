@@ -5,13 +5,15 @@ Stretching app: Flexibility Stretching: GetBend on the App Store
 
 ## Open the project
 
-The Xcode project is generated from `project.yml`:
+The Xcode project is generated from `project.yml`. In Terminal, in this folder:
 
 ```sh
-brew install xcodegen      # once
-xcodegen generate          # after every pull, or when files are added
+./generate.sh              # after every pull, or when files are added
 open InYoga.xcodeproj
 ```
+
+No Homebrew needed: the first run downloads XcodeGen into `tools/` (checked
+against its SHA-256). Close Xcode before running it, or Xcode reloads the project.
 
 Xcode downloads the Swift packages (SliceLibrary, RevenueCat, Firebase, Lottie) the first time.
 
@@ -32,6 +34,18 @@ Running from Xcode uses **GetBend.storekit**: Monthly $9.99, Annual $39.99 with 
 
 To test the real sandbox through RevenueCat instead: Product › Scheme › Edit Scheme › Run ›
 Options › StoreKit Configuration: None, and untick the `-storekitTesting` argument.
+
+## Test notifications
+
+Debug builds (run from Xcode) have **Settings › Notifications (debug)**:
+
+- **Send test notification**: a local notification after 5 seconds. Go to the Home Screen
+  to see it as a banner. Works without Firebase or the APNs key.
+- **Copy Firebase token**: then Firebase › Messaging › New campaign › Notifications ›
+  Send test message, paste the token. Needs a real iPhone and the APNs key uploaded
+  in Firebase › Project settings › Cloud Messaging.
+
+TestFlight and App Store builds don't have this section.
 
 ## Content
 

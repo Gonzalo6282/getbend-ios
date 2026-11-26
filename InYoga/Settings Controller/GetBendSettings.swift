@@ -34,6 +34,14 @@ struct GetBendSettingsView: View {
     @State private var purchases = PurchaseManager.shared
     @Environment(\.sliceTheme) private var theme
 
+    private static var debugSection: AnyView? {
+        #if DEBUG
+        AnyView(DebugNotificationsSection())
+        #else
+        nil
+        #endif
+    }
+
     var body: some View {
         NavigationStack {
             StandardSettings(
@@ -58,7 +66,8 @@ struct GetBendSettingsView: View {
                     reportTopics: ["Videos", "Subscription", "Something else"],
                     reportFooter: "We reply within 24 hours."
                 ),
-                share: SettingsShare(message: "I'm stretching with GetBend. Try it: \(appUrl)")
+                share: SettingsShare(message: "I'm stretching with GetBend. Try it: \(appUrl)"),
+                debug: Self.debugSection
             ) {
                 if !purchases.isPremium {
                     Button(action: onUpgrade) {
