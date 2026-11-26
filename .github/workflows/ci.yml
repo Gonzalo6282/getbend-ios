@@ -29,13 +29,12 @@ jobs:
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v5
-      - name: Allow reading the private SliceLibrary
+      - name: Allow reading SliceLibrary if it is private
         env:
           SLICE_LIBRARY_TOKEN: ${{ secrets.SLICE_LIBRARY_TOKEN }}
         run: |
-          if [ -z "$SLICE_LIBRARY_TOKEN" ]; then
-            echo "::error::Add the SLICE_LIBRARY_TOKEN secret (read-only access to Gonzalo6282/SliceLibrary)"; exit 1
-          fi
+          # SliceLibrary is public; a token is only needed if it goes private again.
+          [ -z "$SLICE_LIBRARY_TOKEN" ] && exit 0
           git config --global url."https://x-access-token:${SLICE_LIBRARY_TOKEN}@github.com/Gonzalo6282/SliceLibrary".insteadOf "https://github.com/Gonzalo6282/SliceLibrary"
       - name: Generate the Xcode project
         run: |
