@@ -80,16 +80,6 @@ final class WatchStore: NSObject, ObservableObject {
         }
     }
 
-    /// Asks the iPhone for the latest Premium status and workouts (if it's nearby).
-    func refresh() {
-        guard WCSession.isSupported() else { return }
-        let session = WCSession.default
-        guard session.activationState == .activated, session.isReachable else { return }
-        session.sendMessage(["request": "context"], replyHandler: { [weak self] reply in
-            if !reply.isEmpty { self?.received(reply) }
-        }, errorHandler: nil)
-    }
-
     fileprivate func received(_ context: [String: Any]) {
         defaults.set(context, forKey: Key.context)
         DispatchQueue.main.async { self.apply(context) }
@@ -100,11 +90,6 @@ extension WatchStore: WCSessionDelegate {
     func session(_ session: WCSession, activationDidCompleteWith state: WCSessionActivationState, error: Error?) {
         let context = session.receivedApplicationContext
         if !context.isEmpty { received(context) }
-        refresh()
-    }
-
-    func sessionReachabilityDidChange(_ session: WCSession) {
-        if session.isReachable { refresh() }
     }
 
     func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {

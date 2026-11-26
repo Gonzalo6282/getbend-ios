@@ -2,17 +2,11 @@ import SwiftUI
 
 @main
 struct GetBendWatchApp: App {
-    @Environment(\.scenePhase) private var phase
-
     init() { WatchStore.shared.activate() }
 
     var body: some Scene {
         WindowGroup {
             HomeView().environmentObject(WatchStore.shared)
-        }
-        .onChange(of: phase) { _, now in
-            // Opened again: fetch the latest from the iPhone (e.g. just subscribed).
-            if now == .active { WatchStore.shared.refresh() }
         }
     }
 }
@@ -163,9 +157,6 @@ struct ExercisePage: View {
             if locked {
                 Label("Unlock on iPhone", systemImage: "lock.fill")
                     .font(.footnote).foregroundStyle(.secondary)
-                Button("Check again") { WatchStore.shared.refresh() }
-                    .font(.footnote)
-                    .accessibilityHint("Asks your iPhone if you've subscribed")
             } else if isCurrent, timer.state == .done {
                 Label("Done! +1 session", systemImage: "checkmark.circle.fill")
                     .font(.footnote.weight(.semibold)).foregroundStyle(.green)
