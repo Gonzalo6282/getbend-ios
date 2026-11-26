@@ -12,7 +12,15 @@ class TableCell: UITableViewCell {
     @IBOutlet weak var durationLabel: UILabel!
     @IBOutlet weak var durationView: UIView!
     
-    var imageLoader = ImageLoader()
+    private var imageLoader: ImageLoader { .shared }
+    /// The workout this cell shows now, so a late image from a reused cell is ignored.
+    private var shownTitle: String?
+
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        programImageView.image = nil
+        backgroundImageView.image = nil
+    }
     
     var jsonModel:JSONModel? {
         didSet {
@@ -20,6 +28,8 @@ class TableCell: UITableViewCell {
             durationView.layer.masksToBounds = true
             
             guard let jsonModel = jsonModel else {return}
+            let title = jsonModel.title
+            shownTitle = title
             
             if let title = jsonModel.title {
                 self.captionLabel.text = title
@@ -40,20 +50,18 @@ class TableCell: UITableViewCell {
             }
             
             if let imageName = jsonModel.image {
-                imageLoader.obtainImageWithPath(imagePath: imageName) { (image) in
-                    DispatchQueue.main.async {
-                        self.programImageView.image = image
-                    }
+                imageLoader.obtainImageWithPath(imagePath: imageName) { [weak self] image in
+                    guard let self, self.shownTitle == title else { return }
+                    self.programImageView.image = image
                 }
             } else {
                 self.programImageView.image = UIImage(named: Constants.placeholderImage)
             }
             
             if let backgroundImageName = jsonModel.backgroundImage {
-                imageLoader.obtainImageWithPath(imagePath: backgroundImageName) { (backgroundImage) in
-                    DispatchQueue.main.async {
-                        self.backgroundImageView.image = backgroundImage
-                    }
+                imageLoader.obtainImageWithPath(imagePath: backgroundImageName) { [weak self] backgroundImage in
+                    guard let self, self.shownTitle == title else { return }
+                    self.backgroundImageView.image = backgroundImage
                 }
             } else {
                 self.programImageView.image = UIImage(named: Constants.placeholderImage)

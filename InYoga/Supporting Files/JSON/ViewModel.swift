@@ -27,38 +27,41 @@ class ViewModel {
     /// Function that requests for the json Feed from url
     /// - Parameters:
     ///     - completion: Completion handler
+    /// The last list downloaded, so Home shows the workouts instantly
+    /// (and offline) while the new list loads.
+    private static var savedFeed: URL {
+        FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("yoga.json")
+    }
+
+    /// Calls `completion` on the main thread: first with the saved list (if any),
+    /// then again when the server's list arrives.
     func requestJsonFeedAPI(completion: @escaping (String?) -> Void) {
-        guard let jsonURL = URL(string: Constants.jsonYogaURL) else {
-            return
+        if let saved = try? Data(contentsOf: Self.savedFeed), let feed = Self.parse(saved) {
+            jsonModels = feed.models
+            completion(feed.title)
         }
-        // create url session task to retrieve contents from json URL
-        URLSession.shared.dataTask(with: jsonURL) { data, response, error in
-            if error != nil {
-                print(error!.localizedDescription)
+        guard let jsonURL = URL(string: Constants.jsonYogaURL) else { return }
+        var request = URLRequest(url: jsonURL)
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        URLSession.shared.dataTask(with: request) { [weak self] data, _, error in
+            if let error { print(error.localizedDescription) }
+            guard let data, let feed = Self.parse(data) else { return }
+            try? data.write(to: Self.savedFeed, options: .atomic)
+            DispatchQueue.main.async {
+                self?.jsonModels = feed.models
+                completion(feed.title)
             }
-            
-            guard let data = data else {
-                return
-            }
-            do {
-                // decode the jsonData from the response
-                if let jsonString = String(data: data, encoding: .windowsCP1250) {
-                    if let jsonData: Data = jsonString.data(using: .utf8) {
-                        do {
-                            if let json = try JSONSerialization.jsonObject(with: jsonData, options : .allowFragments) as? Dictionary<String,Any> {
-                                let title = json[Constants.jsonKeyTitle] as? String
-                                if let jsonRows = json[Constants.jsonKeyRow] as? [Dictionary<String, Any>] {
-                                    self.jsonModels = JSONModel.parse(json: jsonRows)!
-                                    completion(title)
-                                }
-                            }
-                        }
-                    }
-                }
-            } catch let jsonError {
-                print(jsonError)
-            }
-            // resume() begins the web request
-            }.resume()
+        }.resume()
+    }
+
+    /// Same decoding as 1.0 (the file is read as Windows-1250 text).
+    private static func parse(_ data: Data) -> (title: String?, models: [JSONModel])? {
+        guard let text = String(data: data, encoding: .windowsCP1250),
+              let utf8 = text.data(using: .utf8),
+              let json = try? JSONSerialization.jsonObject(with: utf8, options: .allowFragments) as? [String: Any],
+              let rows = json[Constants.jsonKeyRow] as? [[String: Any]],
+              let models = JSONModel.parse(json: rows)
+        else { return nil }
+        return (json[Constants.jsonKeyTitle] as? String, models)
     }
 }

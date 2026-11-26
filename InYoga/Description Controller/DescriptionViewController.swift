@@ -57,15 +57,15 @@ class DescriptionViewController: UIViewController {
             
             durationLabel.text = Constants.exerciseTimePass + " min"
             
-            guard let url = URL(string: Constants.imagePass) else { return }
-            UIImage.loadFrom(url: url) { image in
-                self.personImage.image = image
+            // Same cached images as Home, so they appear straight away.
+            ImageLoader.shared.image(at: Constants.imagePass) { [weak self] image in
+                if let image { self?.personImage.image = image }
             }
-            
-            guard let backgroundUrl = URL(string: Constants.backgroundImagePass) else { return }
-            UIImage.loadFrom(url: backgroundUrl) { image in
-                self.backgroundImage.image = image
+            ImageLoader.shared.image(at: Constants.backgroundImagePass, maxPixels: 2400) { [weak self] image in
+                if let image { self?.backgroundImage.image = image }
             }
+            // Start saving the video while the description is read (Wi-Fi only).
+            if let video = URL(string: Constants.videoPass) { VideoCache.shared.prefetch(video) }
         } else {
             workoutLabel.text = "Workout"
             

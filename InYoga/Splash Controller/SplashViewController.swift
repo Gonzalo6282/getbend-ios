@@ -14,23 +14,15 @@ class SplashViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
-        Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [self] (Timer) in
-            if self.timer > 0 {
-                print ("\(self.timer) seconds")
-                self.timer -= 1
+        // 1.0 waited 2 seconds here on every launch; a short pause is enough.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in
+            guard let self else { return }
+            if Constants.save.value(forKey: "onboarding_finished") == nil {
+                self.performSegue(withIdentifier: "go_to_onboarding", sender: self)
+            } else if Constants.save.value(forKey: "setup_completed") == nil {
+                self.performSegue(withIdentifier: "go_to_setup", sender: self)
             } else {
-                Timer.invalidate()
-                if Constants.save.value(forKey: "onboarding_finished") == nil {
-                    self.performSegue(withIdentifier: "go_to_onboarding", sender: self)
-                } else {
-                    if Constants.save.value(forKey: "setup_completed") == nil {
-                        print("SETUP IS NOT COMPLETED")
-                        self.performSegue(withIdentifier: "go_to_setup", sender: self)
-                    } else {
-                        print("SETUP IS COMPLETED")
-                        self.performSegue(withIdentifier: "go_to_app", sender: self)
-                    }
-                }
+                self.performSegue(withIdentifier: "go_to_app", sender: self)
             }
         }
     }

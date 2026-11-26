@@ -177,18 +177,17 @@ class DraftSubscriptionViewController: UIViewController {
         goPremiumButton.layer.cornerRadius = goPremiumButton.frame.height/2
         goPremiumButton.layer.masksToBounds = true
         
-        backButton.isHidden = true
-        
-        Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { (Timer) in
-            if self.secondsRemaining > 0 {
-                print ("\(self.secondsRemaining) seconds")
-                self.secondsRemaining -= 1
-                self.timerLabel.text = "\(self.secondsRemaining)"
-            } else {
-                Timer.invalidate()
-                self.backButton.isHidden = false
-                self.timerLabel.isHidden = true
-            }
+        // No countdown: the X shows straight away, faded and inactive,
+        // and becomes dark and tappable after 3 seconds.
+        timerLabel.isHidden = true
+        backButton.isHidden = false
+        backButton.isEnabled = false
+        backButton.alpha = 0.25
+        backButton.accessibilityLabel = "Close"
+        DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(secondsRemaining)) { [weak self] in
+            guard let self else { return }
+            self.backButton.isEnabled = true
+            UIView.animate(withDuration: 0.3) { self.backButton.alpha = 1 }
         }
         
         updateButtonTitle()

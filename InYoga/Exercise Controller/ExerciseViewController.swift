@@ -13,13 +13,14 @@ class ExerciseViewController: UIViewController {
     @IBOutlet weak var blurView: UIVisualEffectView!
     @IBOutlet weak var spinner: UIActivityIndicatorView!
     
-    var player = AVPlayer()
-    var playerLayer: AVPlayerLayer!
-    var playerItem: AVPlayerItem?
-    var playbackLikelyToKeepUpKeyPathObserver: NSKeyValueObservation?
-    var playbackBufferEmptyObserver: NSKeyValueObservation?
-    var playbackBufferFullObserver: NSKeyValueObservation?
-    
+    /// One player for the whole screen; AVPlayerLooper repeats the stretch
+    /// videos without creating new players (1.0 stacked a new player and
+    /// layer on every loop, which made long stretches laggy).
+    var player = AVQueuePlayer()
+    var playerLayer: AVPlayerLayer?
+    private var looper: AVPlayerLooper?
+    private var statusObserver: NSKeyValueObservation?
+
     var exerciseTime = Int()
     var countDownTime = Double()
     
@@ -33,12 +34,26 @@ class ExerciseViewController: UIViewController {
     }
     
     override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
         playVideo()
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        playerLayer?.frame = videoView.bounds
     }
     
     override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
         player.pause()
         progressView.pause()
+    }
+
+    deinit {
+        statusObserver?.invalidate()
+        player.pause()
+        // A paused countdown keeps its timer (and view) alive; stop it for good.
+        progressView?.reset()
     }
     
     @IBAction func backToMenu(_ sender: Any) {
@@ -57,44 +72,41 @@ class ExerciseViewController: UIViewController {
     }
     
     func playVideo() {
-        if Constants.isOnline == true {
-            startSpinner()
-            
-            let fileUrl = URL(string: Constants.videoPass)
-            player = AVPlayer(url: fileUrl!)
-            playerLayer = AVPlayerLayer(player: player)
-            
-            playerLayer.frame = videoView.bounds
-            playerLayer.videoGravity = AVLayerVideoGravity.resizeAspectFill
-            videoView.layer.addSublayer(playerLayer)
-            
-            self.player.addPeriodicTimeObserver(forInterval: CMTimeMake(value: 1, timescale: 600), queue: DispatchQueue.main, using: { time in
-                if self.player.currentItem?.status == AVPlayerItem.Status.readyToPlay {
-                    if (self.player.currentItem?.isPlaybackLikelyToKeepUp) != nil {
-                        self.stopSpinner()
-                    }
-                }
-            })
-            
-            self.player.play()
-        } else {
-            let path = URL(fileURLWithPath: Bundle.main.path(forResource: Constants.videoPass, ofType: "mp4")!)
-            let player = AVPlayer(url: path)
-            playerLayer = AVPlayerLayer(player: player)
-            
-            playerLayer.frame = videoView.bounds
-            playerLayer.videoGravity = AVLayerVideoGravity.resizeAspectFill
-            videoView.layer.addSublayer(playerLayer)
-            
+        // Already set up (e.g. back from the background): just carry on.
+        if playerLayer != nil {
             player.play()
-            
-            player.actionAtItemEnd = AVPlayer.ActionAtItemEnd.none
-            NotificationCenter.default.addObserver(self, selector: #selector(ExerciseViewController.videoDidPlayToEnd(_:)), name: NSNotification.Name(rawValue: "AVPlayerItemDidPlayToEndTimeNotification"), object: player.currentItem)
+            return
         }
-    }
-    
-    @objc func videoDidPlayToEnd(_ notification: Notification){
-        playVideo()
+
+        let url: URL
+        if Constants.isOnline {
+            guard let remote = URL(string: Constants.videoPass) else { return }
+            // Saved copy from an earlier play (or the preload on the description
+            // screen) starts instantly; otherwise stream it.
+            url = VideoCache.shared.localFile(for: remote) ?? remote
+            if url.isFileURL { stopSpinner() } else { startSpinner() }
+            VideoCache.shared.prefetch(remote)
+        } else {
+            guard let path = Bundle.main.path(forResource: Constants.videoPass, ofType: "mp4") else { return }
+            url = URL(fileURLWithPath: path)
+        }
+
+        let item = AVPlayerItem(url: url)
+        item.preferredForwardBufferDuration = 5
+        looper = AVPlayerLooper(player: player, templateItem: item)
+
+        let layer = AVPlayerLayer(player: player)
+        layer.frame = videoView.bounds
+        layer.videoGravity = .resizeAspectFill
+        videoView.layer.addSublayer(layer)
+        playerLayer = layer
+
+        // Spinner off as soon as the video is actually playing.
+        statusObserver = player.observe(\.timeControlStatus, options: [.initial, .new]) { [weak self] player, _ in
+            guard player.timeControlStatus == .playing else { return }
+            DispatchQueue.main.async { self?.stopSpinner() }
+        }
+        player.play()
     }
     
     func startSpinner() {
