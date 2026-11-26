@@ -37,6 +37,12 @@ final class WatchStore: NSObject, ObservableObject {
         super.init()
         apply(defaults.dictionary(forKey: Key.context) ?? [:])
         refreshToday()
+        #if DEBUG
+        if WatchDemo.current != nil {  // App Store screenshots
+            isPremium = true
+            sessionsToday = 2
+        }
+        #endif
     }
 
     func activate() {

@@ -90,7 +90,11 @@ class ExerciseViewController: UIViewController {
         // The videos are landscape. iPad upright: show the whole video;
         // otherwise fill the screen as in 1.0.
         let upright = videoView.bounds.height > videoView.bounds.width
-        playerLayer?.videoGravity = UIDevice.isPad && upright ? .resizeAspect : .resizeAspectFill
+        var showWhole = UIDevice.isPad && upright
+        #if DEBUG
+        if DebugScreens.isScreenshotMode { showWhole = false } // App Store shots fill the screen
+        #endif
+        playerLayer?.videoGravity = showWhole ? .resizeAspect : .resizeAspectFill
     }
     
     override func viewWillDisappear(_ animated: Bool) {

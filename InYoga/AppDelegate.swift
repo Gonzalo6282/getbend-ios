@@ -15,6 +15,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         AppAnalytics.shared.configure(AnalyticsConfig(consentKey: "analyticsEnabled", consentPolicy: .askInEuropeOnly))
         Premium.configure()
         PushNotifications.shared.configure(application: application)
+        #if DEBUG
+        DebugScreens.seedDemoProgress()
+        #endif
         importLegacyHistory()
         WatchSync.shared.activate()
         LiveWorkout.shared.start()

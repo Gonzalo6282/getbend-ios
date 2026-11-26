@@ -45,6 +45,14 @@ final class WorkoutTimer: NSObject, ObservableObject {
         }
     }
 
+    #if DEBUG
+    /// Screenshots: the "Done" state without recording a session.
+    func showDoneForDemo() {
+        stopEverything()
+        state = .done
+    }
+    #endif
+
     func reset() {
         stopEverything()
         state = .ready

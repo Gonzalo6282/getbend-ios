@@ -13,11 +13,29 @@ struct GetBendWatchApp: App {
 
 /// Two lists: Stretches and Workouts. Tap one to open it; swipe left and right
 /// there to change exercise.
+#if DEBUG
+/// App Store screenshots: -watchDemo home | timer | done (with -watchExercise N).
+enum WatchDemo: String {
+    case home, timer, done
+    static var current: WatchDemo? {
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "-watchDemo"), i + 1 < args.count else { return nil }
+        return WatchDemo(rawValue: args[i + 1])
+    }
+    static var exercise: Int {
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "-watchExercise"), i + 1 < args.count else { return 0 }
+        return Int(args[i + 1]) ?? 0
+    }
+}
+#endif
+
 struct HomeView: View {
     @EnvironmentObject var store: WatchStore
+    @State private var path: [Route] = []
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 if store.sessionsToday > 0 {
                     Label(store.sessionsToday == 1 ? "1 session today" : "\(store.sessionsToday) sessions today",
@@ -30,13 +48,15 @@ struct HomeView: View {
                         NavigationLink(value: Route(list: .stretches, index: index)) { ExerciseRow(exercise: exercise) }
                     }
                 }
-                Section("Workouts") {
-                    if store.workouts.isEmpty {
-                        Text("Open GetBend on your iPhone once to add the workouts here.")
-                            .font(.footnote).foregroundStyle(.secondary)
-                    }
-                    ForEach(Array(store.workouts.enumerated()), id: \.element.id) { index, exercise in
-                        NavigationLink(value: Route(list: .workouts, index: index)) { ExerciseRow(exercise: exercise) }
+                if !(store.workouts.isEmpty && isDemo) {
+                    Section("Workouts") {
+                        if store.workouts.isEmpty && !isDemo {
+                            Text("Open GetBend on your iPhone once to add the workouts here.")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        }
+                        ForEach(Array(store.workouts.enumerated()), id: \.element.id) { index, exercise in
+                            NavigationLink(value: Route(list: .workouts, index: index)) { ExerciseRow(exercise: exercise) }
+                        }
                     }
                 }
             }
@@ -45,6 +65,19 @@ struct HomeView: View {
                 ExercisePager(exercises: route.list == .stretches ? store.stretches : store.workouts, start: route.index)
             }
         }
+        #if DEBUG
+        .onAppear {
+            if let demo = WatchDemo.current, demo != .home { path = [Route(list: .stretches, index: WatchDemo.exercise)] }
+        }
+        #endif
+    }
+
+    private var isDemo: Bool {
+        #if DEBUG
+        return WatchDemo.current != nil
+        #else
+        return false
+        #endif
     }
 
     struct Route: Hashable {
@@ -119,7 +152,16 @@ struct ExercisePager: View {
             }
         }
         .tabViewStyle(.page)
-        .onAppear { loadCurrent() }
+        .onAppear {
+            loadCurrent()
+            #if DEBUG
+            switch WatchDemo.current {
+            case .timer: timer.startOrPause()
+            case .done: timer.showDoneForDemo()
+            default: break
+            }
+            #endif
+        }
         .onChange(of: selection) { _, _ in loadCurrent() }
         .onDisappear { timer.reset() }
     }
