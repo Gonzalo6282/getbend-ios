@@ -149,7 +149,7 @@ class DraftSubscriptionViewController: UIViewController {
     func setupUserInterface() {
         subscriptionIndex = 1
         
-        subscriptionImage.image = UIImage(named: imagesArray.randomElement()!)
+        subscriptionImage.image = UIImage(named: AppImages.asset(imagesArray.randomElement()!))
         
         monthlyView.layer.cornerRadius = 14
         annuallyView.layer.cornerRadius = 14

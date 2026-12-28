@@ -15,7 +15,7 @@ class OnboardingViewController: UIViewController, UIGestureRecognizerDelegate {
         
         overrideUserInterfaceStyle = .light
         
-        onboardingImageView.image = UIImage(named: "onboarding-one-image")
+        onboardingImageView.image = UIImage(named: AppImages.asset("onboarding-one-image"))
         onboardingTitle.text = "Find the right workout for what you need"
         
         userInterfaceConfiguration()
@@ -32,17 +32,17 @@ class OnboardingViewController: UIViewController, UIGestureRecognizerDelegate {
         if sender.tag > 3 { sender.tag = 0 }
         switch sender.tag {
         case 1:
-            onboardingImageView.image = UIImage(named: "onboarding-two-image")
+            onboardingImageView.image = UIImage(named: AppImages.asset("onboarding-two-image"))
             onboardingTitle.text = "Make suitable workouts and great results"
         case 2:
-            onboardingImageView.image = UIImage(named: "onboarding-three-image")
+            onboardingImageView.image = UIImage(named: AppImages.asset("onboarding-three-image"))
             onboardingTitle.text = "Let's do a workout and live healthy with us"
         case 3:
             performSegue(withIdentifier: "go_to_setup", sender: self)
             save.set(true, forKey: "onboarding_finished")
             save.synchronize()
         default:
-            onboardingImageView.image = UIImage(named: "onboarding-one-image")
+            onboardingImageView.image = UIImage(named: AppImages.asset("onboarding-one-image"))
             onboardingTitle.text = "Find the right workout for what you need"
         }
     }

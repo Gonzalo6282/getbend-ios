@@ -229,7 +229,7 @@ extension MenuViewController : UICollectionViewDataSource {
         Constants.titleCaptionPass = cell.collectionContent.programName
         Constants.subtitleCaptionPass = cell.collectionContent.shortDescription
         Constants.descriptionPass = cell.collectionContent.description
-        Constants.backgroundImagePass = cell.collectionContent.descriptionImage
+        Constants.backgroundImagePass = AppImages.asset(cell.collectionContent.descriptionImage)
         
         Premium.check { isPremium in
             if isPremium {

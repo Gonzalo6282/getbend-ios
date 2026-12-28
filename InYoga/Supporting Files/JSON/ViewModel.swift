@@ -67,8 +67,12 @@ class ViewModel {
               let utf8 = text.data(using: .utf8),
               let json = try? JSONSerialization.jsonObject(with: utf8, options: .allowFragments) as? [String: Any],
               let rows = json[Constants.jsonKeyRow] as? [[String: Any]],
-              let models = JSONModel.parse(json: rows)
+              var models = JSONModel.parse(json: rows)
         else { return nil }
+        // Micah's workout pictures, or the original ones: see AppImages.swift.
+        for i in models.indices {
+            if let image = models[i].image { models[i].image = AppImages.workout(image) }
+        }
         return (json[Constants.jsonKeyTitle] as? String, models)
     }
 }

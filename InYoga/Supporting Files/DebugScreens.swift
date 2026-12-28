@@ -70,7 +70,7 @@ enum DebugScreens {
             Constants.titleCaptionPass = first.programName
             Constants.subtitleCaptionPass = first.shortDescription
             Constants.descriptionPass = first.description
-            Constants.backgroundImagePass = first.descriptionImage
+            Constants.backgroundImagePass = AppImages.asset(first.descriptionImage)
             Constants.exerciseTimePass = "45"
         }
 

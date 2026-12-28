@@ -9,6 +9,10 @@ class SplashViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         overrideUserInterfaceStyle = .light
+        // Micah's splash picture, or the original one: see AppImages.swift.
+        for case let imageView as UIImageView in view.subviews {
+            imageView.image = UIImage(named: AppImages.asset("splash-image"))
+        }
     }
     
     override func viewDidAppear(_ animated: Bool) {
