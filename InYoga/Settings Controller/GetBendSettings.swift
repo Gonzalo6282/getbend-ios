@@ -42,6 +42,8 @@ struct GetBendSettingsView: View {
         #endif
     }
 
+    @AppStorage(BackgroundMusic.settingKey) private var musicOn = true
+
     var body: some View {
         NavigationStack {
             StandardSettings(
@@ -93,6 +95,12 @@ struct GetBendSettingsView: View {
                     .padding(.horizontal, 16)
                     .padding(.top, 12)
                     .accessibilityIdentifier("upgradeToPremium")
+                }
+                GroupedSection(headerText: Text("Workouts")) {
+                    Row(icon: "music.note", iconTint: .accent, title: Text("Background music"),
+                        meta: "Calm music during workouts and stretches", showsChevron: false) {
+                        Toggle("Background music", isOn: $musicOn).labelsHidden()
+                    }
                 }
                 GroupedSection(headerText: Text("Profile")) {
                     Button(action: onEditProfile) {

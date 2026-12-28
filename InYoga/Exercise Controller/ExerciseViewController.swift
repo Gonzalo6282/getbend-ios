@@ -31,6 +31,8 @@ class ExerciseViewController: UIViewController {
         
         userInterfaceConfiguration()
         startTimer()
+        // Calm music under the (muted) video: see BackgroundMusic.swift.
+        BackgroundMusic.shared.start()
 
         // Lock Screen / Dynamic Island timer with Pause and Stop.
         LiveWorkout.shared.screen = self
@@ -63,12 +65,14 @@ class ExerciseViewController: UIViewController {
             pausedByUser = false
             progressView.resume()
             player.play()
+            BackgroundMusic.shared.resume()
             progressView.accessibilityLabel = "Pause"
             LiveWorkout.shared.resumed(name: Constants.titleCaptionPass, remaining: progressView.remainingTime)
         } else {
             pausedByUser = true
             progressView.pause()
             player.pause()
+            BackgroundMusic.shared.pause()
             progressView.accessibilityLabel = "Resume"
             LiveWorkout.shared.paused(remaining: progressView.remainingTime)
         }
@@ -77,6 +81,7 @@ class ExerciseViewController: UIViewController {
     @objc private func cameBack() {
         guard !pausedByUser, progressView.remainingTime > 0 else { return }
         player.play()
+        BackgroundMusic.shared.resume()
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -116,6 +121,7 @@ class ExerciseViewController: UIViewController {
         
         LiveWorkout.shared.cancel()
         player.pause()
+        BackgroundMusic.shared.stop()
         performSegue(withIdentifier: "go_to_app", sender: self)
     }
     
@@ -152,6 +158,8 @@ class ExerciseViewController: UIViewController {
         let item = AVPlayerItem(url: url)
         item.preferredForwardBufferDuration = 5
         looper = AVPlayerLooper(player: player, templateItem: item)
+        // The videos play without sound; the music comes from BackgroundMusic.
+        player.isMuted = true
 
         let layer = AVPlayerLayer(player: player)
         layer.frame = videoView.bounds
@@ -213,6 +221,7 @@ extension ExerciseViewController: LiveWorkoutScreen {
 extension ExerciseViewController: SRCountdownTimerDelegate {
     func timerDidEnd(sender: SRCountdownTimer, elapsedTime: TimeInterval) {
         LiveWorkout.shared.finished()
+        BackgroundMusic.shared.stop()
         self.performSegue(withIdentifier: "go_to_complete", sender: self)
     }
 }
