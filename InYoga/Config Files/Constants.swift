@@ -22,7 +22,10 @@ struct Constants {
     static var isOnline = Bool()
     static var isOfferPressed = false
 
-    static let jsonYogaURL =  "https://vpn.getbend.co.uk/yoga.json"
+    // Live App Store list (the old videos). Switch back to this line to revert:
+    // static let jsonYogaURL =  "https://vpn.getbend.co.uk/yoga.json"
+    // Test list with Micah's videos, pictures and real lengths (a separate file, so the live app is untouched):
+    static let jsonYogaURL =  "https://vpn.getbend.co.uk/yoga-micah.json"
     static let jsonStreamURL = "https://vpn.getbend.co.uk/stream.json"
     
     static let jsonKeyRow = "rows"
