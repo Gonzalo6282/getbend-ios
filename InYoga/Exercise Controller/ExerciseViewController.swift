@@ -135,15 +135,17 @@ class ExerciseViewController: UIViewController {
         }
 
         let url: URL
+        // Micah's video, or the original one: see ExerciseVideos.swift.
+        let video = ExerciseVideos.resolve(Constants.videoPass)
         if Constants.isOnline {
-            guard let remote = URL(string: Constants.videoPass) else { return }
+            guard let remote = URL(string: video) else { return }
             // Saved copy from an earlier play (or the preload on the description
             // screen) starts instantly; otherwise stream it.
             url = VideoCache.shared.localFile(for: remote) ?? remote
             if url.isFileURL { stopSpinner() } else { startSpinner() }
             VideoCache.shared.prefetch(remote)
         } else {
-            guard let path = Bundle.main.path(forResource: Constants.videoPass, ofType: "mp4") else { return }
+            guard let path = Bundle.main.path(forResource: video, ofType: "mp4") else { return }
             url = URL(fileURLWithPath: path)
         }
 

@@ -65,7 +65,7 @@ class DescriptionViewController: UIViewController {
                 if let image { self?.backgroundImage.image = image }
             }
             // Start saving the video while the description is read (Wi-Fi only).
-            if let video = URL(string: Constants.videoPass) { VideoCache.shared.prefetch(video) }
+            if let video = URL(string: ExerciseVideos.resolve(Constants.videoPass)) { VideoCache.shared.prefetch(video) }
         } else {
             workoutLabel.text = "Workout"
             
